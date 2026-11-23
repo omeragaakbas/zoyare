@@ -1,0 +1,21 @@
+Most businesses commission custom software on gut feel. "We know we need this" — and then the invoice lands.
+
+Before you sign anything above €20K, run the actual numbers. It's not complicated, and it changes how you evaluate every quote you get.
+
+The model has two sides:
+
+Costs: build fee + 15–20% per year in maintenance + hosting + your team's time during the project. A €40K system costs roughly €74K over three years when you count everything.
+
+Returns: labour savings (hours freed × loaded hourly rate), error reduction (manual entry errors cost more than you think), revenue effects (faster quoting, fewer stockouts), and compliance risk you don't have to absorb.
+
+A worked example from a Dutch distributor: 200 orders/day, manual entry across email and Excel, €112K per year in identified waste. Build at €60K, three-year total cost of ownership €101K, conservative savings of €78K/year → break-even at 1.3 years, 2.3× ROI by year three.
+
+The numbers that surprise people: maintenance adds 60–80% to the build cost over five years. Error costs are almost always underestimated (ask your team to log corrections for two weeks — the number will be higher than management guesses). Revenue effects are real but need conservative, documented assumptions to survive a budget review.
+
+And when it doesn't work: if the manual process costs less than €15K/year, a no-code tool or a SaaS tweak usually beats building from scratch.
+
+New post on how to build this model yourself — with the full worked example:
+
+https://zoyare.com/blog/custom-software-roi-calculation
+
+#maatwerksoftware #softwaredevelopment #digitalisering
