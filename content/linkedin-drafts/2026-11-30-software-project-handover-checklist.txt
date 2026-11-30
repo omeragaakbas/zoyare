@@ -1,0 +1,24 @@
+The developer said "it's live!" and sent you a URL.
+
+No code. No documentation. No list of which cloud services run in whose name.
+
+This happens on more projects than it should.
+
+Here's the full list of what you should receive when a software project finishes:
+
+1. Source code in a repository YOU own (not the developer's account)
+2. Admin access to the cloud hosting and infrastructure
+3. All third-party credentials transferred to your accounts
+4. Deployment documentation — how do you release a new version?
+5. A technical orientation document for future developers
+6. A dependency and license list
+
+Most of these get skipped not from bad intent, but because nobody specified them upfront. By go-live, everyone just wants to be done.
+
+The fix: define the handover deliverables in the contract before development starts. Check them at launch. Don't close the final invoice until they're in hand.
+
+If you're currently mid-project, you still have leverage to get this right — the full checklist is on the blog.
+
+https://zoyare.com/blog/software-project-handover-checklist
+
+#softwaredevelopment #maatwerksoftware #tech
