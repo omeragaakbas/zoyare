@@ -1,0 +1,21 @@
+Most businesses never think about this until it's too late:
+
+What happens to your custom software if your developer goes bankrupt, stops responding, or the key person who built everything leaves the company?
+
+Your system keeps running — for now. But you can't fix bugs, can't add features, and can't move it elsewhere. That's the scenario I see more often than I'd like.
+
+Three things that protect you:
+
+1. The code lives in YOUR repository (not the developer's account with you as a guest)
+2. All hosting and service accounts are registered to your company email
+3. A deployment document exists — not in someone's head
+
+Source code escrow is also an option (€600–2,000/year through agents like Software Alliantie) — worth it when you're licensing software rather than owning the source.
+
+The fix is simple. It just requires asking the right questions before signing.
+
+New post: how to protect yourself, what to check right now, and when escrow makes sense.
+
+https://zoyare.com/blog/software-developer-bankruptcy-business-continuity
+
+#CustomSoftware #SoftwareDevelopment #ITRisks
