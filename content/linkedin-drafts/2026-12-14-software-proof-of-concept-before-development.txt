@@ -1,0 +1,22 @@
+Most software projects skip from "I have an idea" straight to "let's build it."
+
+That gap is where the expensive surprises live.
+
+If your project involves an untested API integration, an AI feature where accuracy matters, or a connection to a legacy ERP system — a proof of concept is the cheapest insurance you can buy.
+
+A PoC answers one question: is this technically feasible? It costs €5K–€15K and takes one to four weeks. If the answer is yes, you go into full development with confidence and a sharper estimate. If the answer is no — you've saved yourself from committing €50K+ to a broken foundation.
+
+Three situations where I always recommend starting with a PoC:
+→ Underdocumented third-party APIs
+→ AI features where you don't know the accuracy yet
+→ Legacy ERP or government system connections
+
+The mistake I see most: skipping the PoC to save a week, then discovering the integration doesn't work at week seven of a twelve-week project. The rework costs far more than the PoC would have.
+
+Proof of concept first. Full development second.
+
+New post on the blog:
+
+https://zoyare.com/blog/software-proof-of-concept-before-development
+
+#CustomSoftware #SoftwareDevelopment #TechForBusiness
