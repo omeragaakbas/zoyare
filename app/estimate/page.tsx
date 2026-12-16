@@ -41,12 +41,12 @@ export default function Estimate() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
         />
       ))}
-      <div className="pt-32 px-6 md:px-12 pb-24">
+      <div className="pt-32 page-x pb-24">
         <FadeIn className="mb-16 max-w-3xl">
           <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">
             Project estimator
           </p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-primary leading-[0.93] mb-8">
+          <h1 className="text-4xl md:text-5xl tracking-tighter text-primary leading-[1.05] mb-8">
             What would
             <br />
             it <span className="font-display">cost?</span>

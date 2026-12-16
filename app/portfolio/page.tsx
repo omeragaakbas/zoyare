@@ -22,58 +22,30 @@ export const metadata: Metadata = {
 
 export default function Portfolio() {
   return (
-    <div className="pt-32 px-6 md:px-12 pb-24">
-      <FadeIn className="mb-20">
-        <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">Portfolio</p>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-primary leading-[0.93]">
-          Selected
-          <br />
-          <span className="font-display">work.</span>
+    <div className="pt-28 md:pt-32 page-x pb-24">
+      <FadeIn className="mb-12 max-w-3xl">
+        <h1 className="text-4xl md:text-5xl tracking-tighter text-primary leading-[1.05] mb-4">
+          Projects by Zoyare
         </h1>
+        <p className="text-lg text-secondary leading-relaxed">
+          Integrations, back-ends, automations and products, from enterprise to a one-person practice.
+        </p>
       </FadeIn>
 
-      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
-        {projects.map((project, i) => (
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12">
+        {projects.map((project) => (
           <StaggerItem key={project.id}>
-            <Link href={`/portfolio/${project.id}`}>
-            <article className="relative bg-background group flex flex-col hover:bg-surface transition-colors duration-300 overflow-hidden cursor-pointer h-full">
-              <div className="relative border-b border-border bg-background aspect-[16/10] overflow-hidden">
-                <ProjectSchematic
-                  id={project.id}
-                  className="absolute inset-0 w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-6 top-5 font-mono text-xs text-accent tracking-widest uppercase">
-                  {project.type}
-                </span>
-                <span className="absolute right-6 top-3 font-mono text-4xl font-bold leading-none text-border/60 group-hover:text-border transition-colors duration-500 select-none pointer-events-none">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+            <Link href={`/portfolio/${project.id}`} className="group block">
+              <div className="rounded-xl border border-border bg-background p-3 md:p-5 overflow-hidden transition-colors duration-300 group-hover:border-muted/60">
+                <ProjectSchematic id={project.id} className="w-full h-auto" />
               </div>
-
-              <div className="relative p-8 md:p-10 flex-1 flex flex-col">
-                <p className="font-mono text-xs text-muted tracking-widest uppercase mb-3">
-                  {project.client} — {project.category}
-                </p>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-primary mb-4 leading-snug group-hover:text-accent transition-colors duration-200">
-                  {project.title}
-                </h2>
-                <p className="text-sm text-secondary leading-relaxed mb-8">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-xs text-muted border border-border px-2 py-0.5
-                                 group-hover:border-muted/60 transition-colors duration-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
+              <p className="text-sm text-muted mt-5 mb-1">
+                {project.client}, {project.year}
+              </p>
+              <h2 className="text-xl tracking-tight text-primary leading-snug mb-2 underline-offset-4 decoration-1 group-hover:underline">
+                {project.title}
+              </h2>
+              <p className="text-[15px] text-secondary leading-relaxed max-w-xl">{project.short}</p>
             </Link>
           </StaggerItem>
         ))}

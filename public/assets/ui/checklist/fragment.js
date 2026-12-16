@@ -14,14 +14,15 @@ export default function init(root) {
     if (bar) bar.style.setProperty('--k', n / items.length);
     if (count) count.textContent = n === start ? count0 : count0.replace(/\d+/, String(n));
   };
-  const left = items.length - start;
+  const from = start === items.length ? 0 : start;      // a list that rests on all done plays from the top
+  const left = items.length - from;
   const step = Math.max(320, Math.min(900, 2000 / Math.max(1, left)));
   return loop(root, async api => {
     root.classList.add('is-reset');
-    show(start);
+    show(from);
     await api.wait(300);
     root.classList.remove('is-reset');
-    for (let n = start + 1; n <= items.length; n++) {
+    for (let n = from + 1; n <= items.length; n++) {
       items[n - 1].classList.add('is-now');
       show(n);
       await api.wait(step);

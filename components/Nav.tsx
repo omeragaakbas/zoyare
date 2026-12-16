@@ -33,7 +33,7 @@ export default function Nav() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-20 h-14 md:h-[72px] border-b border-border bg-background">
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between page-x h-14 md:h-[72px] border-b border-border bg-background">
         <Link
           href="/"
           className="text-primary hover:text-accent transition-colors duration-200"

@@ -57,10 +57,10 @@ export default function Contact() {
   }
 
   return (
-    <div className="pt-32 px-6 md:px-12 pb-24">
+    <div className="pt-32 page-x pb-24">
       <div className="mb-20">
         <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">Contact</p>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-primary leading-[0.93]">
+        <h1 className="text-4xl md:text-5xl tracking-tighter text-primary leading-[1.05]">
           Discuss a
           <br />
           <span className="font-display">project?</span>

@@ -50,7 +50,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   ];
 
   return (
-    <div className="pt-32 px-6 md:px-12 pb-24">
+    <div className="pt-28 md:pt-32 page-x pb-24">
       {jsonLd.map((ld, i) => (
         <script
           key={i}
@@ -58,116 +58,62 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
         />
       ))}
-      <div className="mb-16">
-        <Link
-          href="/portfolio"
-          className="font-mono text-xs text-muted tracking-widest uppercase hover:text-primary transition-colors duration-200"
-        >
-          ← Portfolio
-        </Link>
-      </div>
+      <Link
+        href="/portfolio"
+        className="inline-block text-[15px] text-muted underline-offset-4 hover:text-primary hover:underline mb-8"
+      >
+        ← Portfolio
+      </Link>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20 pb-20 border-b border-border">
-        <div className="md:col-span-8">
-          <p className="font-mono text-xs text-accent tracking-widest uppercase mb-4">
-            {project.type} — {project.year}
-          </p>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-primary leading-[0.93] mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-start">
+        <div className="lg:col-span-5 lg:pr-8">
+          <h1 className="text-3xl md:text-[40px] tracking-tighter text-primary leading-[1.1] mb-5">
             {project.title}
           </h1>
-          <p className="text-secondary text-lg leading-relaxed max-w-2xl">
-            {project.description}
-          </p>
+          <p className="text-secondary leading-relaxed">{project.description}</p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 mt-8 text-[15px]">
+            <dt className="text-muted">Client</dt>
+            <dd className="text-primary">{project.client}</dd>
+            <dt className="text-muted">Work</dt>
+            <dd className="text-primary">{project.category}</dd>
+            <dt className="text-muted">Year</dt>
+            <dd className="text-primary">{project.year}</dd>
+            <dt className="text-muted">Built with</dt>
+            <dd className="text-primary">{project.stack.join(", ")}</dd>
+          </dl>
         </div>
-        <div className="md:col-span-4 flex flex-col gap-8 md:items-end md:text-right">
-          <div>
-            <p className="font-mono text-xs text-muted tracking-widest uppercase mb-2">Client</p>
-            <p className="text-primary font-medium">{project.client}</p>
-          </div>
-          <div>
-            <p className="font-mono text-xs text-muted tracking-widest uppercase mb-2">Category</p>
-            <p className="text-primary font-medium">{project.category}</p>
-          </div>
-          <div>
-            <p className="font-mono text-xs text-muted tracking-widest uppercase mb-3">Tech stack</p>
-            <div className="flex flex-wrap gap-2 md:justify-end">
-              {project.stack.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-xs text-muted border border-border px-2 py-0.5"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="lg:col-span-7 rounded-xl border border-border p-3 md:p-5 overflow-hidden">
+          <ProjectSchematic id={project.id} className="w-full h-auto" />
         </div>
       </div>
 
-      <div className="relative border border-border bg-background mb-20 overflow-hidden">
-        <ProjectSchematic id={project.id} className="w-full h-auto" />
-        <span className="absolute right-6 top-4 font-mono text-[10px] text-muted tracking-widest uppercase">
-          System schematic
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-px bg-border mb-px">
-        <div className="md:col-span-4 bg-background p-10">
-          <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">01 — Challenge</p>
-          <p className="text-secondary leading-relaxed">{project.challenge}</p>
-        </div>
-
-        <div className="md:col-span-4 bg-background p-10">
-          <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">02 — Approach</p>
-          <p className="text-secondary leading-relaxed">{project.approach}</p>
-        </div>
-
-        <div className="md:col-span-4 bg-background p-10">
-          <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">03 — Result</p>
-          <p className="text-secondary leading-relaxed">{project.result}</p>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2 mt-8 mb-24 pb-24 border-b border-border">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="font-mono text-xs text-muted border border-border px-3 py-1"
-          >
-            {tag}
-          </span>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10 mt-16 pt-12 border-t border-border">
+        {(
+          [
+            ["The problem", project.challenge],
+            ["What was built", project.approach],
+            ["The result", project.result],
+          ] as const
+        ).map(([title, text]) => (
+          <div key={title}>
+            <h2 className="text-xl tracking-tight text-primary mb-3">{title}</h2>
+            <p className="text-[15px] text-secondary leading-relaxed">{text}</p>
+          </div>
         ))}
       </div>
 
-      <div>
-        <p className="font-mono text-xs text-muted tracking-widest uppercase mb-8">Next project</p>
-        <Link
-          href={`/portfolio/${next.id}`}
-          className="group flex items-center justify-between py-8 border-t border-border hover:bg-surface/40 -mx-6 px-6 transition-colors duration-200"
-        >
-          <div>
-            <p className="font-mono text-xs text-muted tracking-widest uppercase mb-2">{next.client}</p>
-            <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-primary group-hover:text-accent transition-colors duration-200">
-              {next.title}
-            </h3>
-          </div>
-          <span className="text-accent text-xl opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-            →
+      <Link
+        href={`/portfolio/${next.id}`}
+        className="group flex items-baseline justify-between gap-6 mt-16 pt-6 border-t border-border"
+      >
+        <span>
+          <span className="block text-sm text-muted mb-1">Next project, {next.client}</span>
+          <span className="text-xl tracking-tight text-primary underline-offset-4 decoration-1 group-hover:underline">
+            {next.title}
           </span>
-        </Link>
-      </div>
-
-      <div className="mt-24 pt-16 border-t border-border">
-        <p className="text-secondary mb-6 max-w-md">
-          Have a similar project in mind? Let&apos;s discuss it.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-3 px-6 py-3 border border-primary text-primary text-sm font-medium hover:bg-primary hover:text-background transition-colors duration-300"
-        >
-          Get in touch →
-        </Link>
-      </div>
+        </span>
+        <span aria-hidden="true" className="text-xl text-accent">→</span>
+      </Link>
     </div>
   );
 }

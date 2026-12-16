@@ -1,8 +1,8 @@
 /**
  * Hand-drawn architecture schematics per project — pure SVG, server-rendered,
  * zero client JS. Styled like engineering blueprints in the brand palette.
- * Flow lines animate via the .schematic-flow class in globals.css, but only while
- * hovered (otherwise they repaint on the main thread forever)
+ * Flow lines animate via the .schematic-flow class in globals.css while the
+ * schematic is on screen
  * (CSS-only, respects prefers-reduced-motion globally).
  */
 
@@ -103,14 +103,6 @@ function Flow({ d }: { d: string }) {
   );
 }
 
-function Caption({ text }: { text: string }) {
-  return (
-    <text x={28} y={428} fontFamily={mono} fontSize={9} letterSpacing={2} fill={MUTED}>
-      {text}
-    </text>
-  );
-}
-
 function Frame() {
   return (
     <>
@@ -163,7 +155,6 @@ function SiemensSchematic() {
         SAMPLE APP
       </text>
 
-      <Caption text="FIG. 01 — BUILDINGX PLATFORM CONNECTOR" />
     </>
   );
 }
@@ -202,7 +193,6 @@ function StratexSchematic() {
       </text>
       <path d="M 424 339 H 520" fill="none" stroke={BORDER} strokeDasharray="2 4" />
 
-      <Caption text="FIG. 02 — WORKFORCE MANAGEMENT BACK-END" />
     </>
   );
 }
@@ -235,7 +225,7 @@ function StudybuddySchematic() {
 
       {/* match core */}
       <circle cx={360} cy={200} r={64} fill="none" stroke={BORDER} strokeDasharray="3 5" />
-      <circle cx={360} cy={200} r={34} fill="rgba(241,95,14,0.07)" stroke={ACCENT} strokeWidth={1.2} />
+      <circle cx={360} cy={200} r={42} fill="rgba(241,95,14,0.07)" stroke={ACCENT} strokeWidth={1.2} />
       <text x={360} y={197} textAnchor="middle" fontFamily={mono} fontSize={9} letterSpacing={1.5} fill={ACCENT}>
         MATCH
       </text>
@@ -243,8 +233,8 @@ function StudybuddySchematic() {
         COURSE · GEO
       </text>
 
-      <Flow d="M 232 200 H 326" />
-      <Flow d="M 394 200 H 488" />
+      <Flow d="M 232 200 H 318" />
+      <Flow d="M 402 200 H 488" />
       <text x={279} y={188} textAnchor="middle" fontFamily={mono} fontSize={8} letterSpacing={1.5} fill={MUTED}>
         WS
       </text>
@@ -260,7 +250,6 @@ function StudybuddySchematic() {
         RADIUS 5 KM
       </text>
 
-      <Caption text="FIG. 03 — REAL-TIME STUDENT MATCHING" />
     </>
   );
 }
@@ -304,26 +293,25 @@ function ProaspectSchematic() {
       </text>
       <line x1={172} y1={322} x2={630} y2={322} stroke={BORDER} strokeDasharray="2 4" />
 
-      <Caption text="FIG. 04 — AUTOMATED INVOICE PIPELINE" />
     </>
   );
 }
 
 function CustomsComplianceSchematic() {
   const stages = [
-    { x: 44, label: "PRE-DEPARTURE", sub: "SHIPMENT DATA" },
-    { x: 178, label: "ELIGIBILITY", sub: "ORIGIN · TRANSPORT" },
-    { x: 312, label: "T+2H WAIT", sub: "COMPLIANCE WINDOW", accent: true },
-    { x: 446, label: "STATUS POLL", sub: "CLEARANCE API" },
-    { x: 580, label: "SORT DECISION", sub: "ROUTED" },
+    { x: 28, label: "PRE-DEPARTURE", sub: "SHIPMENT DATA" },
+    { x: 165, label: "ELIGIBILITY", sub: "ORIGIN · TRANSPORT" },
+    { x: 302, label: "T+2H WAIT", sub: "COMPLIANCE WINDOW", accent: true },
+    { x: 439, label: "STATUS POLL", sub: "CLEARANCE API" },
+    { x: 576, label: "SORT DECISION", sub: "ROUTED" },
   ];
   return (
     <>
       <Frame />
       {stages.map((s, i) => (
         <g key={s.label}>
-          <Node x={s.x} y={172} w={96} h={72} label={s.label} sub={s.sub} accent={s.accent} />
-          {i < stages.length - 1 && <Flow d={`M ${s.x + 96} 208 H ${s.x + 134}`} />}
+          <Node x={s.x} y={172} w={116} h={72} label={s.label} sub={s.sub} accent={s.accent} />
+          {i < stages.length - 1 && <Flow d={`M ${s.x + 116} 208 H ${s.x + 137}`} />}
         </g>
       ))}
 
@@ -332,23 +320,22 @@ function CustomsComplianceSchematic() {
       <Flow d="M 360 126 V 172" />
 
       {/* event bus trigger */}
-      <rect x={44} y={92} width={96} height={26} fill={SURFACE} stroke={BORDER} />
-      <text x={92} y={109} textAnchor="middle" fontFamily={mono} fontSize={8} letterSpacing={1.5} fill={MUTED}>
+      <rect x={28} y={92} width={116} height={26} fill={SURFACE} stroke={BORDER} />
+      <text x={86} y={109} textAnchor="middle" fontFamily={mono} fontSize={8} letterSpacing={1.5} fill={MUTED}>
         EVENTBRIDGE
       </text>
-      <path d="M 92 118 V 172" fill="none" stroke={BORDER} strokeDasharray="2 4" />
+      <path d="M 86 118 V 172" fill="none" stroke={BORDER} strokeDasharray="2 4" />
 
       {/* outcome strip */}
-      <rect x={44} y={300} width={632} height={44} fill={BG} stroke={BORDER} />
-      <text x={64} y={327} fontFamily={mono} fontSize={9} letterSpacing={1.5} fill={MUTED}>
+      <rect x={28} y={300} width={664} height={44} fill={BG} stroke={BORDER} />
+      <text x={48} y={327} fontFamily={mono} fontSize={9} letterSpacing={1.5} fill={MUTED}>
         MANUAL TRACKING
       </text>
-      <text x={656} y={328} textAnchor="end" fontFamily={mono} fontSize={16} letterSpacing={2} fill={ACCENT}>
+      <text x={672} y={328} textAnchor="end" fontFamily={mono} fontSize={16} letterSpacing={2} fill={ACCENT}>
         0
       </text>
-      <line x1={220} y1={322} x2={630} y2={322} stroke={BORDER} strokeDasharray="2 4" />
+      <line x1={220} y1={322} x2={646} y2={322} stroke={BORDER} strokeDasharray="2 4" />
 
-      <Caption text="FIG. 05 — CUSTOMS COMPLIANCE STATUS PIPELINE" />
     </>
   );
 }
@@ -387,7 +374,6 @@ function MembershipPlatformSchematic() {
       </text>
       <path d="M 424 339 H 520" fill="none" stroke={BORDER} strokeDasharray="2 4" />
 
-      <Caption text="FIG. 06 — MEMBERSHIP & CONTENT PLATFORM" />
     </>
   );
 }
@@ -443,7 +429,6 @@ function MaloleSchematic() {
       </text>
       <path d="M 424 348 H 520" fill="none" stroke={BORDER} strokeDasharray="2 4" />
 
-      <Caption text="FIG. 07 — BOOKING & DEPOSIT FLOW" />
     </>
   );
 }
@@ -489,7 +474,6 @@ function RefajaSchematic() {
         SERVICE AREA · 12 MUNICIPALITIES
       </text>
 
-      <Caption text="FIG. 08 — LOCAL DISCOVERY SETUP" />
     </>
   );
 }
@@ -517,8 +501,8 @@ export default function ProjectSchematic({
 
   return (
     <svg
-      viewBox="0 0 720 450"
-      className={className}
+      viewBox="12 26 696 380"
+      className={`schematic ${className}`}
       aria-hidden="true"
       role="presentation"
       preserveAspectRatio="xMidYMid meet"

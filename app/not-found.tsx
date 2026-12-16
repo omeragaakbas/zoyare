@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="pt-32 px-6 md:px-12 pb-24 min-h-[70vh] flex flex-col justify-center">
+    <div className="pt-32 page-x pb-24 min-h-[70vh] flex flex-col justify-center">
       <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">
         404
       </p>
-      <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-primary leading-[0.93] mb-6">
+      <h1 className="text-4xl md:text-5xl tracking-tighter text-primary leading-[1.05] mb-6">
         Page not
         <br />
         <span className="font-display">found.</span>

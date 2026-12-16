@@ -92,7 +92,7 @@ ${rows.map(([t, m], i) => `    <li class="ui-search__row${i === 0 ? " is-sel" : 
 </div>`),
 };
 
-const diagram = (json, still) => `<div class="dg" data-diagram${still ? " data-dg-still" : ""}><script type="application/json">${JSON.stringify(json)}</script></div>`;
+const diagram = (json) => `<div class="dg" data-diagram><script type="application/json">${JSON.stringify(json)}</script></div>`;
 const lanes = (alt, input, core, ls) => ({ layout: "lanes", alt, input: { label: input[0], icon: input[1] }, core: { label: core[0], icon: core[1] }, lanes: ls.map(([label, icon, sub]) => ({ label, icon, done: true, sub })) });
 const hub = (alt, center, spokes) => ({ layout: "hub", alt, center: { label: center[0], icon: center[1] }, spokes: spokes.map(([label, icon]) => ({ label, icon })) });
 
@@ -264,7 +264,7 @@ ${NAV.map(([t, h]) => `      <div class="nav__item"><a class="nav__link" href="$
   </div>
 </header>
 
-<main id="top">
+<main id="top" data-ui-loop>
 ${p.sections.join("\n\n")}
 </main>
 

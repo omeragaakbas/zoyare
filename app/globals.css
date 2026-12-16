@@ -51,10 +51,12 @@ h1 .font-display, h2 .font-display { color: inherit; }
 .font-mono.uppercase { text-transform: none; letter-spacing: 0 !important; font-size: 0.8125rem; }
 
 /* Taste variant, part 2: the pages that stay in Next (portfolio, blog, contact,
-   estimator, legal) take the kit's look: the page edge at 80px like the nav,
-   soft corners, the one filled orange button, a flat ground. */
+   estimator, legal) take the kit's look: the same page column, soft corners, the one filled orange button, a flat ground. */
+/* The page column: 1280px at most, like --container in the kit, so a wide
+   screen gets more margin and not larger content. Use it on every page. */
+.page-x { padding-inline: 1.5rem; }
 @media (min-width: 768px) {
-  main .md\:px-12 { padding-left: 5rem; padding-right: 5rem; }
+  .page-x { padding-inline: max(5rem, calc((100% - 1280px) / 2)); }
 }
 main :is(a, button).bg-primary,
 [role="dialog"] button.bg-primary {
@@ -145,18 +147,15 @@ main .grid.gap-px { border-radius: 12px; overflow: hidden; }
 @keyframes schematic-dash {
   to { stroke-dashoffset: -20; }
 }
-/* Animating stroke-dashoffset repaints the SVG on the MAIN thread every frame
-   (the portfolio page did ~540 paints/s with all schematics running). The dashes
-   therefore only flow while the card/diagram is hovered; otherwise they rest. */
+/* Animating stroke-dashoffset repaints the SVG on the MAIN thread. So the dashes
+   only flow while their schematic is on screen (.is-live, set by the observer in
+   layout.tsx), and in 20 small steps per round instead of 60 frames a second. */
 .schematic-flow {
   stroke-dasharray: 4 6;
-  animation: schematic-dash 1.4s linear infinite;
+  animation: schematic-dash 1.4s steps(20) infinite;
   animation-play-state: paused;
 }
-.group:hover .schematic-flow,
-svg:hover .schematic-flow {
-  animation-play-state: running;
-}
+.schematic.is-live .schematic-flow { animation-play-state: running; }
 
 /* Outlined drafting numerals for process steps */
 .numeral-outline {

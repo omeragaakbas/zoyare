@@ -122,7 +122,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="pt-32 px-6 md:px-12 pb-24">
+      <div className="pt-32 page-x pb-24">
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 font-mono text-xs text-muted tracking-widest uppercase hover:text-primary transition-colors duration-200 mb-16"

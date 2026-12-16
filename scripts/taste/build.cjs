@@ -417,7 +417,7 @@ const servicesIndex = page({
         { name: "Process automation", href: "/services/process-automation", text: "Manual weekly work, automated. From €5k." },
       ],
       alt: "One back-end serves a portal, an app, a database, payments, reports and connected systems.",
-      visual: diagram(hub("One back-end serves a portal, an app, a database, payments, reports and connected systems.", ["Back-end", "ui:server"], [["Portal", "ui:monitor"], ["App", "ui:smartphone"], ["Database", "ui:database"], ["Payments", "ui:credit-card"], ["Reports", "ui:chart-column"], ["Systems", "ui:refresh-cw"]]), true),
+      visual: diagram(hub("One back-end serves a portal, an app, a database, payments, reports and connected systems.", ["Back-end", "ui:server"], [["Portal", "ui:monitor"], ["App", "ui:smartphone"], ["Database", "ui:database"], ["Payments", "ui:credit-card"], ["Reports", "ui:chart-column"], ["Systems", "ui:refresh-cw"]])),
     }),
   ],
 });
@@ -557,9 +557,7 @@ const files = {
   ...Object.fromEntries(services.map((s) => [`services-${s.slug}.html`, servicePage(s)])),
 };
 for (const [name, html] of Object.entries(files)) {
-  // a preset diagram is written as data-diagram="<preset>", as on the homepage
-  const fixed = html.replace(/<div class="dg" data-diagram( data-dg-still)?><script type="application\/json">\{"preset":"([a-z-]+)"\}<\/script><\/div>/g, '<div class="dg" data-diagram="$2"$1></div>');
-  fs.writeFileSync(path.join(out, name), fixed);
+  fs.writeFileSync(path.join(out, name), html);
 }
 // the kit's stylesheets as one file, comments stripped
 const kit = KIT_CSS.map((f) => fs.readFileSync(path.join(process.cwd(), "public", "assets", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*\n/g, "\n")).join("\n");

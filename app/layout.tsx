@@ -184,9 +184,10 @@ const jsonLd = {
 // only when JavaScript is running; the observer below is a tiny inline script
 // that does NOT wait for React hydration, so content never stays hidden because
 // a JS bundle is slow to arrive. One IntersectionObserver serves the whole site;
-// the MutationObserver picks up content inserted by client-side navigation.
+// the MutationObserver picks up content inserted by client-side navigation. A second
+// observer lets a project schematic move only while it is on screen.
 const JS_FLAG = "document.documentElement.classList.add('js')";
-const REVEAL_OBSERVER = `(function(){var d=document,de=d.documentElement;if(!('IntersectionObserver' in window)){de.classList.remove('js');return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -60px 0px'});var sel='.reveal:not(.is-in),.stagger:not(.is-in)';function scan(r){r.querySelectorAll&&r.querySelectorAll(sel).forEach(function(n){io.observe(n)})}function add(n){if(n.nodeType!==1)return;if(n.matches&&n.matches(sel))io.observe(n);scan(n)}scan(d);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(add)})}).observe(d.body,{childList:true,subtree:true})})();`;
+const REVEAL_OBSERVER = `(function(){var d=document,de=d.documentElement;if(!('IntersectionObserver' in window)){de.classList.remove('js');return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -60px 0px'});var live=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})});var sel='.reveal:not(.is-in),.stagger:not(.is-in)';function scan(r){r.querySelectorAll&&r.querySelectorAll('.schematic').forEach(function(n){live.observe(n)});r.querySelectorAll&&r.querySelectorAll(sel).forEach(function(n){io.observe(n)})}function add(n){if(n.nodeType!==1)return;if(n.matches&&n.matches(sel))io.observe(n);scan(n)}scan(d);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(add)})}).observe(d.body,{childList:true,subtree:true})})();`;
 
 export default function RootLayout({
   children,

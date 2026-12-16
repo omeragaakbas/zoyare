@@ -50,7 +50,7 @@ const linkClass =
 
 export default function Footer({ year }: Props) {
   return (
-    <footer className="cv-auto bg-primary text-background px-6 md:px-20 pt-16 md:pt-24 pb-8">
+    <footer className="cv-auto bg-primary text-background page-x pt-16 md:pt-24 pb-8">
       <ClosingCta />
 
       <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10">

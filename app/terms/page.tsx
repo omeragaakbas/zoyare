@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <div className="pt-32 px-6 md:px-12 pb-24 max-w-3xl">
+    <div className="pt-32 page-x pb-24">
+      <div className="max-w-2xl">
       <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">
         Legal
       </p>
@@ -91,6 +92,7 @@ export default function Terms() {
           These terms are governed by Dutch law. Any disputes will be submitted to the
           competent court in the Netherlands.
         </p>
+      </div>
       </div>
     </div>
   );

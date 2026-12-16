@@ -309,7 +309,7 @@ export default function EstimateWizard() {
                 <p className="font-mono text-xs text-muted tracking-widest uppercase mb-6">
                   Indication — {SERVICES.find((s) => s.key === service)?.title} · {tier.label}
                 </p>
-                <p className="font-display not-italic text-5xl md:text-7xl text-primary mb-4">
+                <p className="font-display not-italic text-4xl md:text-5xl text-primary mb-4">
                   {tier.range}
                 </p>
                 <p className="font-mono text-sm text-secondary">
