@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: "Terms and conditions for Zoyare software engineering services.",
   alternates: {
-    canonical: "https://zoyare.com/terms",
+    canonical: "https://zoyare.com/terms",
   },
 };
 
@@ -24,7 +24,7 @@ export default function Terms() {
         <h2>1. General</h2>
         <p>
           These terms apply to all services provided by Zoyare,
-          registered with KvK number 94498555 in the Netherlands. By engaging our services,
+          registered with KvK number 98477706 in the Netherlands. By engaging our services,
           you agree to these terms.
         </p>
 

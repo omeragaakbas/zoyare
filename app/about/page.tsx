@@ -99,7 +99,7 @@ export default function About() {
             <div className="lg:col-span-4 lg:col-start-9 flex flex-col gap-5">
               {[
                 { label: "Founded", value: "2024" },
-                { label: "Registered", value: "KvK 94498555 — Netherlands" },
+                { label: "Registered", value: "KvK 98477706 — Netherlands" },
                 { label: "Working", value: "Worldwide, remote-first" },
                 { label: "Responds", value: "Within 24 hours" },
               ].map((row) => (

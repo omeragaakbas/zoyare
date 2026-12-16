@@ -10,7 +10,7 @@ const URL = "https://zoyare.com/software-development-netherlands";
 export const metadata: Metadata = {
   title: "Software Development Company in the Netherlands",
   description:
-    "Zoyare is a Dutch software engineering studio (KvK 94498555). Custom software, integrations and automation for businesses in the Netherlands and Benelux — EU-hosted, AVG-compliant, invoiced in euros.",
+    "Zoyare is a Dutch software engineering studio (KvK 98477706). Custom software, integrations and automation for businesses in the Netherlands and Benelux — EU-hosted, AVG-compliant, invoiced in euros.",
   alternates: { canonical: URL },
   openGraph: {
     title: "Software Development Company in the Netherlands — Zoyare",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "Is Zoyare a registered Dutch company?",
-    a: "Yes. Zoyare is registered with the Dutch Chamber of Commerce under KvK number 94498555. Contracts run under Dutch law, invoices are issued in euros with Dutch BTW, and reverse-charge VAT applies for clients with an EU VAT number outside the Netherlands.",
+    a: "Yes. Zoyare is registered with the Dutch Chamber of Commerce under KvK number 98477706. Contracts run under Dutch law, invoices are issued in euros with Dutch BTW, and reverse-charge VAT applies for clients with an EU VAT number outside the Netherlands.",
   },
   {
     q: "Where is our data stored, and is that AVG/GDPR-compliant?",
@@ -91,7 +91,7 @@ const localFit = [
 const propositions: [string, string][] = [
   [
     "Dutch law, Dutch invoice",
-    "KvK 94498555. Contracts under Dutch law, euro invoices with BTW, reverse charge for EU VAT numbers abroad. No cross-border procurement exercise to get started.",
+    "KvK 98477706. Contracts under Dutch law, euro invoices with BTW, reverse charge for EU VAT numbers abroad. No cross-border procurement exercise to get started.",
   ],
   [
     "Data stays in the EU",

@@ -90,7 +90,7 @@ export default function Footer({ year }: Props) {
           </Link>
           {process.env.NEXT_PUBLIC_GA_ID && <CookiePreferencesButton />}
         </span>
-        <span>KvK 94498555</span>
+        <span>KvK 98477706</span>
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 [
   {
     "check": "company-number",
-    "target": "KvK 94498555",
+    "target": "KvK 98477706",
     "reason": "Zoyare is a real registered Dutch company and Dutch law requires the KvK number on the site; the client made it a fixed rule."
   },
   {

@@ -426,7 +426,7 @@ const about = page({
   jsonLd: [ld.webPage("About Zoyare", "Zoyare is a Dutch engineering studio that builds and runs AI agents, automations and custom software.", "/about"), ld.crumbs([["Home", "/"], ["About", "/about"]])],
   sections: [
     hero({ h1: "A Dutch engineering studio for AI agents and software", lead: "Zoyare builds and runs agents, automations and back-end systems. One engineer is on every project, from the first call to the handover.", second: ["See the portfolio", "/portfolio"],
-      facts: [["Founded", "2024"], ["Registered", "KvK 94498555"], ["Responds", "Within 24 hours"]],
+      facts: [["Founded", "2024"], ["Registered", "KvK 98477706"], ["Responds", "Within 24 hours"]],
       diagram: hub("One studio covers agents, automation, integrations, back-ends, apps and reports.", ["Zoyare", "ui:cpu"], [["Agents", "ui:bot"], ["Automation", "ui:zap"], ["Integrations", "ui:refresh-cw"], ["Back-ends", "ui:server"], ["Apps", "ui:smartphone"], ["Reports", "ui:chart-column"]]) }),
     split({
       id: "principles", h2: 'Three rules the studio works by. <span class="muted">One engineer, every project.</span>',
@@ -453,7 +453,7 @@ const about = page({
       alt: "Example project notifications: a sprint review and a weekly update.", visual: ui.notify([["done", "Sprint review ready", "now", "The first workflow runs on staging", "Open"], ["agent", "Weekly update sent", "2d", "What was built and what comes next"], ["done", "Handover complete", "1w", "Code, tests and docs in your repository"]]), diagram: hub("The studio's work spans integrations, back-ends, automation, apps, bookings and websites.", ["Builds", "ui:cpu"], [["Integration", "ui:refresh-cw"], ["Back-end", "ui:server"], ["Automation", "ui:zap"], ["App", "ui:smartphone"], ["Bookings", "ui:credit-card"], ["Website", "ui:globe"]]),
     }),
     faq({ ...INTAKE, lead: "What buyers ask about the studio.", items: [
-      { q: "Is Zoyare a registered Dutch company?", a: "Yes. Zoyare is registered with the Dutch Chamber of Commerce under KvK number 94498555. Contracts run under Dutch law." },
+      { q: "Is Zoyare a registered Dutch company?", a: "Yes. Zoyare is registered with the Dutch Chamber of Commerce under KvK number 98477706. Contracts run under Dutch law." },
       { q: "Does one Zoyare engineer do all the work?", a: "Yes, by design. For specific parts such as design or a security audit, selected specialists join, and responsibility stays with Zoyare." },
       { q: "What if Zoyare is unavailable?", a: "Every project ships with documented code, tests and deployment scripts in your own repository, so any developer can take over." },
       { q: "Where does Zoyare work?", a: "Remote first, from the Netherlands. An on-site day in the Randstad or elsewhere in the country is easy to arrange." },
@@ -511,7 +511,7 @@ const faqPage = page({
 
 /* ------------------------------------------------------------------ /software-development-netherlands */
 const nlFaq = [
-  { q: "Is Zoyare a registered Dutch company?", a: "Yes, under KvK number 94498555. Contracts run under Dutch law and invoices are in euros with Dutch BTW. Reverse-charge VAT applies for EU clients outside the Netherlands." },
+  { q: "Is Zoyare a registered Dutch company?", a: "Yes, under KvK number 98477706. Contracts run under Dutch law and invoices are in euros with Dutch BTW. Reverse-charge VAT applies for EU clients outside the Netherlands." },
   { q: "Where is our data stored, and is that AVG-compliant?", a: "On EU infrastructure by default, typically the Amsterdam or Frankfurt regions. You get a processing agreement before any personal data is touched." },
   { q: "Do you work on-site or fully remote?", a: "Mostly remote. For discovery sessions, workshops and go-live moments an on-site day in Amsterdam, Rotterdam, Utrecht or The Hague is easy to arrange." },
   { q: "Can you work with our team in Dutch?", a: "Yes. Sessions and daily contact happen in Dutch or English. Code and documentation are written in English so any developer can pick them up." },
@@ -524,7 +524,7 @@ const nl = page({
   jsonLd: [ld.faq(nlFaq), ld.service("Software development in the Netherlands", "AI agents, automation, integrations and custom software for Dutch companies, under Dutch law and on EU hosting.", "/software-development-netherlands"), ld.crumbs([["Home", "/"], ["Software development in the Netherlands", "/software-development-netherlands"]])],
   sections: [
     hero({ h1: "A software development company in the Netherlands", lead: "Zoyare builds AI agents, automations and custom software for Dutch companies. KvK-registered, under Dutch law, on EU hosting.", second: ["See all services", "/services"],
-      facts: [["Registered", "KvK 94498555"], ["Contract", "Dutch law, in euros"], ["Hosting", "EU, under AVG"]],
+      facts: [["Registered", "KvK 98477706"], ["Contract", "Dutch law, in euros"], ["Hosting", "EU, under AVG"]],
       diagram: lanes("An order goes through a connector, which updates the books, the payment and the carrier.", ["Order", "ui:package"], ["Connector", "ui:refresh-cw"], [["Books", "ui:receipt", "Updated"], ["Payment", "ui:credit-card", "Matched"], ["Carrier", "ui:truck", "Booked"]]) }),
     split({
       id: "projects", h2: 'Four first projects Dutch companies ask for. <span class="muted">Most start with one of these.</span>',

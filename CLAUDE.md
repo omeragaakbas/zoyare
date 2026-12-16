@@ -1,6 +1,6 @@
 # Zoyare — zoyare.com
 
-Marketingsite van Zoyare, een eenmans software engineering studio (Ömer Akbas, KvK 94498555). Primaire markt is **Nederland/Benelux**, met internationaal werk als tweede spoor — de site blijft bewust **Engelstalig only** (Nederlandse kopers zoeken op deze termen ook in het Engels, en de NL-URL's zijn al ge-301'd).
+Marketingsite van Zoyare, een eenmans software engineering studio (Ömer Akbas, KvK 98477706). Primaire markt is **Nederland/Benelux**, met internationaal werk als tweede spoor — de site blijft bewust **Engelstalig only** (Nederlandse kopers zoeken op deze termen ook in het Engels, en de NL-URL's zijn al ge-301'd).
 
 ## Stack
 
@@ -35,6 +35,7 @@ Marketingsite van Zoyare, een eenmans software engineering studio (Ömer Akbas, 
 
 ## Laatste wijzigingen
 
+- 2026-12-16 — **KvK-nummer gecorrigeerd naar 98477706** op de hele site (footer, JSON-LD, about, privacy, terms, FAQ, NL-hub en de statische pagina's inclusief het bouwscript). Reden: het oude nummer kwam niet overeen met de inschrijving in Mijn KVK.
 - 2026-12-14 — Wekelijkse blog: nieuwe post `software-proof-of-concept-before-development` (wanneer een proof of concept loont vóór je een volledig softwareproject start: PoC vs. prototype vs. MVP, kosten van €2.500–€15.000, wanneer wél en wanneer niet, en wat je mag verwachten). Reden: onbedekt onderwerp — de meeste opdrachtgevers weten niet dat er een tussenstap bestaat tussen "idee" en "volledig project", waardoor ze te vroeg te veel committeren bij technisch risicovolle trajecten.
 - 2026-12-07 — Wekelijkse blog: nieuwe post `software-developer-bankruptcy-business-continuity` (wat je doet als je softwaredeveloper failliet gaat of onbereikbaar wordt: broncode-eigendom, service-accounts in eigen beheer, deployment-documentatie en source code escrow). Reden: onbedekt onderwerp — de meeste opdrachtgevers denken hier pas over na als het te laat is; sluit aan op de contract- en handover-posts.
 - 2026-11-30 — Wekelijkse blog: nieuwe post `software-project-handover-checklist` (wat je hoort te ontvangen als een softwareproject is afgerond: broncode in eigen repository, infrastructuurtoegang, credentials, deployment-documentatie en een technisch oriëntatiedocument). Reden: onbedekt onderwerp — de meeste opdrachtgevers accepteren een URL bij go-live zonder te controleren of ze wel écht eigenaar zijn van wat er gebouwd is.

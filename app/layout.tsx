@@ -118,7 +118,7 @@ const jsonLd = {
       identifier: {
         "@type": "PropertyValue",
         name: "KvK",
-        value: "94498555",
+        value: "98477706",
       },
       address: {
         "@type": "PostalAddress",

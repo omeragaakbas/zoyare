@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy policy for Zoyare — how we handle your data.",
   alternates: {
-    canonical: "https://zoyare.com/privacy",
+    canonical: "https://zoyare.com/privacy",
   },
 };
 
@@ -24,7 +24,7 @@ export default function Privacy() {
         <h2>Who we are</h2>
         <p>
           Zoyare is a software engineering studio based in the Netherlands.
-          KvK: 94498555. For questions about this policy, contact us at{" "}
+          KvK: 98477706. For questions about this policy, contact us at{" "}
           <a href="mailto:hello@zoyare.com">hello@zoyare.com</a>.
         </p>
 
