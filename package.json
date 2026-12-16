@@ -10,7 +10,8 @@
     "new-blog": "node scripts/generate-blog.mjs",
     "new-blog:topic": "node scripts/generate-blog.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "social": "node scripts/social/render.mjs"
+    "social": "node scripts/social/render.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.82.0",
@@ -26,6 +27,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.0.1",
+    "playwright": "^1.66.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
