@@ -43,6 +43,11 @@
   @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
   /* questions are as tall as their answers, not a full screen */
   main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
+  /* on a phone a section is as tall as its content: filling the screen left uneven gaps between cards */
+  @media (max-width: 639px) {
+    main > .section:not(.hero, .section--hero) { min-height: 0; }
+    main > .section.g2:not(.g2m) > .wrap > :last-child { margin-block: 0; }
+  }
   .nav__logo img { height: 26px; width: auto; display: block; }
   @media (max-width: 639px) { .nav__logo img { height: 20px; } }
   @media (max-width: 359px) { .nav__logo img { height: 16px; } }

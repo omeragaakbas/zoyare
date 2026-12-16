@@ -20,7 +20,7 @@
   Motion: one rule, the same as system.js. Put data-ui-loop on the group's one loop (the fragment,
   its placeholder or an element around it); every other fragment holds its finished picture.
   - With system.js the page needs nothing else: it marks every other fragment data-ui-still before
-    it loads (and on a phone, under 640px, on kind other and on a place, every fragment).
+    it loads (and on kind other and on a place, every fragment).
   - Without system.js (cards.html), ui.loadAll / ui.startAll do the same as soon as the page holds
     any data-ui-loop. A page with none (the kit's index.html) lets every fragment loop.
   - data-ui-still on the placeholder (or any ancestor) holds a fragment by hand, from the moment its
@@ -125,7 +125,7 @@ export async function start(root, opts) {
 
 /*
   The motion plan, as system.js deals it: once the page marks a loop (data-ui-loop), every fragment
-  that is not that loop or inside one is held still; on a phone (under 640px), on kind other
+  that is not that loop or inside one is held still (phones loop too: Zoyare, 2026-12-16); on kind other
   (<meta name="site-kind" content="other">) and on a place nothing runs by itself, voice included.
   A page with no data-ui-loop anywhere leaves every fragment to loop (a gallery of the kit).
 */
@@ -135,10 +135,9 @@ export function plan(root = document) {
   if (!doc.querySelector || !doc.querySelector('[data-ui-loop]')) return;
   const kind = doc.querySelector('meta[name="site-kind"]');
   const other = (doc.documentElement && doc.documentElement.dataset.type === 'place') || (!!kind && kind.content.trim().toLowerCase() === 'other');
-  const phone = other || (typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches);
-  for (const el of root.querySelectorAll('[data-ui-load], [data-ui]')) {
+    for (const el of root.querySelectorAll('[data-ui-load], [data-ui]')) {
     if (el.parentElement && el.parentElement.closest('[data-ui-load]')) continue;   // inside a loaded one
-    if (phone || !el.closest(LOOPS)) el.setAttribute('data-ui-still', '');
+    if (other || !el.closest(LOOPS)) el.setAttribute('data-ui-still', '');
   }
 }
 

@@ -473,20 +473,20 @@ async function visuals() {
   const frags = [...document.querySelectorAll('[data-ui-load], [data-ui]')].filter(el => !el.parentElement?.closest('[data-ui-load]'));
   if (!grounds.length && !frags.length && !glows.length) return;
   // only the hero's ground moves, and not when its frame holds an object (assets/objects: data-print),
-  // which is then that visual's one motion and its pause button the only one in the corner. On a phone
-  // (under 640px), on kind other and on a place nothing loops: the hero's ground is drawn once like the
+  // which is then that visual's one motion and its pause button the only one in the corner. On kind
+  // other and on a place nothing loops: the hero's ground is drawn once like the
   // rest and every fragment holds its finished picture (as most good sites cut motion there), so no
   // pause button covers the UI. A held fragment still plays while the pointer is on its card.
-  const phone = window.matchMedia('(max-width: 639px)').matches || kindOther();
+  const held = kindOther();   // phones loop like every other screen (Zoyare, 2026-12-16)
   const box = el => el.closest('.frame, .panel__screen, .panel') || el;
-  const moving = phone ? [] : grounds.filter(el => el.closest('.hero, .section--hero') && !box(el).querySelector('[data-print], [data-scene]'));
+  const moving = held ? [] : grounds.filter(el => el.closest('.hero, .section--hero') && !box(el).querySelector('[data-print], [data-scene]'));
   const live = el => moving.includes(el);
   const [fx, ui] = await Promise.all([
     grounds.length || glows.length ? import(new URL('effects/fx.js', HERE).href).then(m => m.default) : null,
     import(new URL('ui/ui.js', HERE).href).then(m => m.default),
   ]);
   const name = el => el.dataset.uiLoad || el.dataset.ui || '';
-  const loops = el => !phone && !!el.closest('[data-ui-loop], [data-ui-cycles]');
+  const loops = el => !held && !!el.closest('[data-ui-loop], [data-ui-cycles]');
   // a fragment that does not loop is held on its finished picture as soon as its own load resolves
   frags.forEach(el => { if (!loops(el)) el.setAttribute('data-ui-still', ''); });
   const opts = el => { try { return JSON.parse(el.dataset.uiOpts || '{}'); } catch { return {}; } };

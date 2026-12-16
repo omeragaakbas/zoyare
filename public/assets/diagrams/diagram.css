@@ -144,11 +144,11 @@
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--dg-accent) 14%, transparent), var(--dg-shadow);
   transition-duration: 220ms, 160ms, 160ms, 160ms, 160ms;
 }
-.dg-ic { position: relative; flex: none; display: grid; place-items: center; width: 18px; height: 18px; color: var(--dg-ink); }
+.dg-ic { position: relative; flex: none; display: grid; place-items: center; --ic: 18px; width: 18px; height: 18px; color: var(--dg-ink); }
 .dg-ic > :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
 .dg-ic--text { font: 600 12px/1 var(--font-text, system-ui, sans-serif); letter-spacing: 0; }
 /* a wordmark (Stripe, Visa: over 1.8 times as wide as tall) gets a 2:1 slot, and its tile widens to a pill */
-.dg .dg-ic.dg-ic--wide { width: auto !important; aspect-ratio: 2 / 1; }
+.dg .dg-ic.dg-ic--wide { width: calc(2 * var(--ic, 18px)) !important; }   /* a set width: Safari stretches an auto one to the SVG's own 300px */
 .dg .dg-node:is(.dg-node--tile, .dg-node--gtile, .dg-node--disc, .dg-node--core):has(> .dg-ic--wide) { width: auto; padding: 0 12px; border-radius: 999px; }
 .dg-logo:has(> .dg-ic--wide) { width: auto; padding: 0 6px; }
 .dg-label { font-weight: 500; }
@@ -185,7 +185,7 @@
 /* card: a logo box, a name and a line (sections, 900px and wider) */
 .dg-node--card { padding: 7px 14px 7px 7px; gap: 10px; border-radius: calc(var(--dg-r) + 4px); }
 .dg-logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--dg-r); background: color-mix(in oklab, var(--dg-ink) 4%, var(--dg-node)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--dg-ink) 7%, transparent); }
-.dg-logo .dg-ic { width: 18px; height: 18px; }
+.dg-logo .dg-ic { --ic: 18px; width: 18px; height: 18px; }
 .dg-txt { display: flex; flex-direction: column; gap: 2px; }
 .dg-sub { font-size: 12px; font-weight: 400; color: var(--dg-muted); }
 .dg-node--card .dg-meta { margin-left: 8px; }
@@ -193,9 +193,9 @@
 
 /* tile: an icon alone, its name below when it has room for one; disc: the same, round (an orbit) */
 .dg-node--tile, .dg-node--gtile, .dg-node--disc { justify-content: center; width: 40px; height: 40px; padding: 0; gap: 0; }
-.dg-node--tile .dg-ic { width: 20px; height: 20px; }
+.dg-node--tile .dg-ic { --ic: 20px; width: 20px; height: 20px; }
 .dg-node--disc { width: 44px; height: 44px; border-radius: 50%; }
-.dg-node--disc .dg-ic { width: 22px; height: 22px; }
+.dg-node--disc .dg-ic { --ic: 22px; width: 22px; height: 22px; }
 .dg-cap {
   position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0;
   display: flex; flex-direction: column; align-items: center; gap: 1px;
@@ -208,7 +208,7 @@
 /* core: the product itself, the strongest node. An ink tile by default, on the accent with
    "tone": "accent"; one hairline ring round it, and a ripple that leaves it when a light arrives */
 .dg-node--core { justify-content: center; width: 56px; height: 56px; padding: 0; gap: 0; border-radius: calc(var(--dg-r) + 8px); }
-.dg-node--core .dg-ic { width: 26px; height: 26px; }
+.dg-node--core .dg-ic { --ic: 26px; width: 26px; height: 26px; }
 .dg-node--core > .dg-cap { color: var(--dg-ink); font-weight: 500; top: calc(100% + 10px); }
 /* the core's name sits inside its tile, under the icon: the tile grows to hold it (a long name wraps in two
    balanced lines at 148px), so the name is never wider than its node, never cut at the diagram's edge */
@@ -216,7 +216,7 @@
 .dg .dg-node--core > .dg-cap--in { position: static; translate: none; max-width: 148px; flex-direction: row; font-size: 12px; line-height: 16px; font-weight: 560;
   color: inherit; white-space: normal; text-wrap: balance; text-align: center; overflow-wrap: anywhere; }   /* the tile's own colour: light on ink, dark on the accent's ink */
 .dg-node--core-pill { height: 42px; padding: 0 16px 0 12px; gap: 10px; border-radius: calc(var(--dg-r) + 6px); font-size: 14px; font-weight: 560; }
-.dg-node--core-pill .dg-ic { width: 20px; height: 20px; }
+.dg-node--core-pill .dg-ic { --ic: 20px; width: 20px; height: 20px; }
 .dg-node.is-ink {
   background: linear-gradient(180deg, color-mix(in oklab, var(--dg-ink) 84%, var(--dg-node)), var(--dg-ink));
   border-color: transparent; color: var(--dg-node);
@@ -263,7 +263,7 @@
 
 /* chip: a small label on a line (the sync between two systems) */
 .dg-node--chip { height: 26px; padding: 0 10px 0 8px; gap: 6px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--dg-ink); }
-.dg-node--chip .dg-ic { width: 14px; height: 14px; color: var(--dg-muted); }
+.dg-node--chip .dg-ic { --ic: 14px; width: 14px; height: 14px; color: var(--dg-muted); }
 .dg-node--chip.is-hit .dg-ic { color: var(--dg-accent); }
 
 /* system: a named store with a few records (sync) */
@@ -292,24 +292,24 @@
 .dg-group__label { font-size: 12px; line-height: 14px; font-weight: 500; color: var(--dg-muted); }
 .dg-group__grid { display: grid; grid-template-columns: repeat(var(--cols, 3), auto); gap: 8px; }
 .dg-node--gtile { position: relative; width: 38px; height: 38px; }
-.dg-node--gtile .dg-ic { width: 20px; height: 20px; }
+.dg-node--gtile .dg-ic { --ic: 20px; width: 20px; height: 20px; }
 
 /* ---------------------------------------------------------------- sizes: under 480px and from 900px */
 .dg[data-tier="c"] { font-size: 12px; }
 .dg[data-tier="c"] .dg-node--pill { height: 28px; padding: 0 10px 0 7px; gap: 6px; }
 .dg[data-tier="c"] .dg-node--pill:not(:has(.dg-ic)) { padding: 0 10px; }
 .dg[data-tier="c"] .dg-node--pill:has(> .dg-st) { padding-right: 7px; }
-.dg[data-tier="c"] .dg-node--pill .dg-ic { width: 16px; height: 16px; }
+.dg[data-tier="c"] .dg-node--pill .dg-ic { --ic: 16px; width: 16px; height: 16px; }
 .dg[data-tier="c"] .dg-node--tile { width: 36px; height: 36px; }
-.dg[data-tier="c"] .dg-node--tile .dg-ic { width: 18px; height: 18px; }
+.dg[data-tier="c"] .dg-node--tile .dg-ic { --ic: 18px; width: 18px; height: 18px; }
 .dg[data-tier="c"] .dg-node--disc { width: 38px; height: 38px; }
-.dg[data-tier="c"] .dg-node--disc .dg-ic { width: 19px; height: 19px; }
+.dg[data-tier="c"] .dg-node--disc .dg-ic { --ic: 19px; width: 19px; height: 19px; }
 .dg[data-tier="c"] .dg-node--gtile { width: 32px; height: 32px; }
-.dg[data-tier="c"] .dg-node--gtile .dg-ic { width: 17px; height: 17px; }
+.dg[data-tier="c"] .dg-node--gtile .dg-ic { --ic: 17px; width: 17px; height: 17px; }
 .dg[data-tier="c"] .dg-node--core { width: 46px; height: 46px; border-radius: calc(var(--dg-r) + 6px); }
-.dg[data-tier="c"] .dg-node--core .dg-ic { width: 22px; height: 22px; }
+.dg[data-tier="c"] .dg-node--core .dg-ic { --ic: 22px; width: 22px; height: 22px; }
 .dg[data-tier="c"] .dg-node--core-pill { height: 34px; padding: 0 12px 0 9px; gap: 7px; font-size: 13px; }
-.dg[data-tier="c"] .dg-node--core-pill .dg-ic { width: 17px; height: 17px; }
+.dg[data-tier="c"] .dg-node--core-pill .dg-ic { --ic: 17px; width: 17px; height: 17px; }
 .dg[data-tier="c"] .dg-node:is(.dg-node--core, .dg-node--core-pill)::before,
 .dg[data-tier="c"] .dg-node:is(.dg-node--core, .dg-node--core-pill)::after { inset: -5px; border-radius: calc(var(--dg-r) + 11px); }
 .dg[data-tier="c"] .dg-cap { font-size: 11.5px; line-height: 14px; top: calc(100% + 5px); max-width: 92px; white-space: normal; text-wrap: balance; }
@@ -323,19 +323,19 @@
 
 .dg[data-tier="l"] { font-size: 14px; --dg-w: 1.4px; }
 .dg[data-tier="l"] .dg-node--pill { height: 38px; padding: 0 14px 0 10px; gap: 9px; }
-.dg[data-tier="l"] .dg-node--pill .dg-ic { width: 20px; height: 20px; }
+.dg[data-tier="l"] .dg-node--pill .dg-ic { --ic: 20px; width: 20px; height: 20px; }
 .dg[data-tier="l"] .dg-node--tile { width: 48px; height: 48px; }
-.dg[data-tier="l"] .dg-node--tile .dg-ic { width: 24px; height: 24px; }
+.dg[data-tier="l"] .dg-node--tile .dg-ic { --ic: 24px; width: 24px; height: 24px; }
 .dg[data-tier="l"] .dg-node--disc { width: 52px; height: 52px; }
-.dg[data-tier="l"] .dg-node--disc .dg-ic { width: 26px; height: 26px; }
+.dg[data-tier="l"] .dg-node--disc .dg-ic { --ic: 26px; width: 26px; height: 26px; }
 .dg[data-tier="l"] .dg-node--gtile { width: 46px; height: 46px; }
-.dg[data-tier="l"] .dg-node--gtile .dg-ic { width: 24px; height: 24px; }
+.dg[data-tier="l"] .dg-node--gtile .dg-ic { --ic: 24px; width: 24px; height: 24px; }
 .dg[data-tier="l"] .dg-node--core { width: 68px; height: 68px; border-radius: calc(var(--dg-r) + 10px); }
-.dg[data-tier="l"] .dg-node--core .dg-ic { width: 30px; height: 30px; }
+.dg[data-tier="l"] .dg-node--core .dg-ic { --ic: 30px; width: 30px; height: 30px; }
 .dg[data-tier="l"] .dg-node:is(.dg-node--core, .dg-node--core-pill)::before,
 .dg[data-tier="l"] .dg-node:is(.dg-node--core, .dg-node--core-pill)::after { inset: -9px; border-radius: calc(var(--dg-r) + 18px); }
 .dg[data-tier="l"] .dg-node--core-pill { height: 48px; font-size: 15px; padding: 0 20px 0 14px; }
-.dg[data-tier="l"] .dg-node--core-pill .dg-ic { width: 22px; height: 22px; }
+.dg[data-tier="l"] .dg-node--core-pill .dg-ic { --ic: 22px; width: 22px; height: 22px; }
 .dg[data-tier="l"] .dg-cap { font-size: 13px; line-height: 18px; }
 .dg[data-tier="l"] .dg-node--system { --dg-sys-w: 260px; }
 .dg[data-tier="l"] .dg-sys__head { height: 46px; padding: 0 14px; }

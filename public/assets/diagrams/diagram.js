@@ -1110,14 +1110,11 @@ class Diagram {
     return n;
   }
 
-  // one still picture instead of a loop: reduced motion, "pulse": "none", a held group
-  // ([data-ui-still], as system.js marks every visual but a group's one loop), or a phone (under
-  // 640px nothing loops, as in the rest of the system; data-dg-phone="loop" or "phoneLoop": true
-  // keeps this one moving)
+  // one still picture instead of a loop: reduced motion, "pulse": "none", or a held
+  // group. Phones loop too (Zoyare, 2026-12-16)
   get still() {
     const m = this.spec.motion || {};
-    const phone = phoneMQ.matches && !(this.spec.phoneLoop || this.el.closest('[data-dg-phone="loop"]'));
-    return reducedMQ.matches || kindOther() || m.pulse === 'none' || phone || (this.heldByPage && !this.hoverPlay);
+    return reducedMQ.matches || kindOther() || m.pulse === 'none' || (this.heldByPage && !this.hoverPlay);
   }
   // held by hand: data-dg-still on the element or around it (a diagram card's pulse is its own loop, so data-ui-still,
   // which the page puts on every fragment but a group's one loop, does not hold it)
@@ -1129,7 +1126,7 @@ class Diagram {
     // the card, not the nearest panel inside it: the pointer on the card's title plays it too
     const host = this.el.closest('.card') || this.el.closest('.frame, .panel') || this.el;
     this.onEnter = ev => {
-      if (ev.pointerType === 'touch' || reducedMQ.matches || phoneMQ.matches || kindOther() || (this.spec.motion || {}).pulse === 'none' || this.spec.hoverPlay === false) return;
+      if (ev.pointerType === 'touch' || reducedMQ.matches || kindOther() || (this.spec.motion || {}).pulse === 'none' || this.spec.hoverPlay === false) return;
       // a looping diagram starts its cycle again from the first beat
       if (!this.heldByPage) return this.restart();
       if (!this.hoverPlay) { this.hoverPlay = true; this.t = this.stillT; }

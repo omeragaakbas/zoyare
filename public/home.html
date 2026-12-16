@@ -42,13 +42,18 @@
   #process .panel { --p-h: 440px; }
   #builds .panel { max-width: 100%; overflow: hidden; }
   @media (max-width: 1023px) { #builds .panel, #process .panel { --p-h: 300px; } }
-  @media (max-width: 639px) { #services .panel { --p-h: 180px; } }
+  @media (max-width: 639px) { #services .panel { --p-h: 272px; } }
   /* questions are as tall as their answers, not a full screen */
   main > .section--questions { height: auto; min-height: 0; }
+  /* on a phone a section is as tall as its content: filling the screen left uneven gaps between cards */
+  @media (max-width: 639px) {
+    main > .section:not(.hero, .section--hero) { min-height: 0; }
+    main > .section.g2:not(.g2m) > .wrap > :last-child { margin-block: 0; }
+  }
   .nav__logo img { height: 26px; width: auto; display: block; }
   @media (max-width: 639px) { .nav__logo img { height: 20px; } }
   @media (max-width: 359px) { .nav__logo img { height: 16px; } }
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
   .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
   .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
   .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
@@ -63,7 +68,7 @@
     .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
   }
   @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    #inbox > .wrap > .app.ui { grid-template-rows: minmax(0, 1fr); flex: none; height: 520px; }
     .app > .app__pane--list { display: none; }
     .app > .app__pane + .app__pane { border-top: 0; }
   }
