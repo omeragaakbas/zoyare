@@ -39,7 +39,7 @@ Marketingsite van Zoyare, een eenmans software engineering studio (Ömer Akbas, 
 
 ## Laatste wijzigingen
 
-- 2026-12-16 — **Vaste sitecontrole** (`npm run check:site`) op drie schermen, ook in WebKit. Reden: Ömer moest stilstaande en uitgerekte visuals zelf melden.
+- 2026-12-16 — **Vaste sitecontrole** (`npm run check:site`) op drie schermen, ook in WebKit. Reden: Ömer moest stilstaande en uitgerekte visuals zelf melden. Vond meteen dat het bovenste vakje van het hero-schema op lage telefoonschermen werd afgesneden; het vlak is daar nu minstens 300px hoog.
 - 2026-12-16 — **Animaties ook op telefoons.** Het bouwpakket zette alles onder 640px stil; dat las als kapot. Ook: logovakje HubSpot niet meer uitgerekt in Safari (vaste breedte), ronde hoeken van het chatvenster, hogere kaarten en gelijke tussenruimte op telefoons. Reden: feedback van Ömer.
 - 2026-12-16 — **Portfolio compacter, alle animaties lopen door.** Next-pagina's hadden geen maximale breedte en rekten op een breed scherm uit; nu dezelfde kolom als de rest. Projectpagina toont tekst, gegevens en schema naast elkaar boven de vouw. Reden: feedback van Ömer.
 - 2026-12-16 — **Doelgroep verbreed, logo zonder slogan, hero-animatie loopt door.** "Dutch" en "50 to 500 people" weg uit teksten, titels, metadata, JSON-LD en chat-instructie. "software built to scale" uit `logo.svg` en `logo-light.svg`, logo in header en footer ongeveer twee keer zo groot. Reden: feedback van Ömer.

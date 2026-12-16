@@ -88,9 +88,10 @@ for (const screen of SCREENS) {
         for (let i = 0; i < 24 && !moves; i++) { await new Promise((r) => setTimeout(r, 250)); moves = look() !== first; }
         const name = el.dataset.uiLoad || el.dataset.ui || el.dataset.diagram || (el.matches(".dg") ? "schema" : "projectschema");
         const box = el.getBoundingClientRect();
+        const inside = (b) => b.left >= box.left - 2 && b.right <= box.right + 2 && b.top >= box.top - 2 && b.bottom <= box.bottom + 2;
         // A node of a diagram that leaves its frame or whose logo is wider than its 2:1 slot was stretched.
-        const nodes = [...el.querySelectorAll(".dg-node")].map((n) => ({ r: n.getBoundingClientRect(), icon: n.querySelector(":scope > .dg-ic")?.getBoundingClientRect(), text: n.textContent.trim() || n.dataset.id }));
-        const bad = nodes.filter(({ r, icon }) => r.left < box.left - 2 || r.right > box.right + 2 || (icon && icon.width > icon.height * 2.2)).map((n) => n.text);
+        const nodes = [...el.querySelectorAll(".dg-node")].map((n) => ({ n, r: n.getBoundingClientRect(), icon: n.querySelector(":scope > .dg-ic")?.getBoundingClientRect(), text: n.textContent.trim() || n.dataset.id }));
+        const bad = nodes.filter(({ n, r, icon }) => !inside(r) || [...n.querySelectorAll("span, b, p, small")].some((x) => x.textContent.trim() && x.offsetWidth && !inside(x.getBoundingClientRect())) || (icon && icon.width > icon.height * 2.2)).map((n) => n.text.replace(/\s+/g, " "));
         return { name, moves, bad };
       });
       if (!r.moves) fault(where, `visual "${r.name}" staat stil`);
