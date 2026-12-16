@@ -27,7 +27,7 @@ const PILOT = [
 const Q = {
   decide: { q: "What can an agent decide by itself?", a: "Only what you approve up front. Refunds, prices and exceptions wait for a person, and every action is logged." },
   runs: { q: "Who runs the agents after launch?", a: "Your choice. Zoyare can run and monitor them for you, or hand them to your own team with a runbook." },
-  data: { q: "Where is our data stored?", a: "On EU hosting, under a Dutch contract. Access is agreed per source before anything is connected." },
+  data: { q: "Where is our data stored?", a: "On EU hosting. Access is agreed per source before anything is connected." },
   tools: { q: "Can agents connect to the tools we use?", a: "Yes, when the tool has an API or an export. The quote lists every connection, so you know what is in scope." },
   fast: { q: "How fast can the first agent go live?", a: "A small automation is live in 2 to 6 weeks after the quote is signed. The timeline is fixed in the quote." },
   cost: { q: "What does an agent cost?", a: "A first agent is priced like a small automation, 5K to 20K euro to build. Running and monitoring it afterwards is a separate line in the quote." },
@@ -38,9 +38,9 @@ const Q = {
 const services = [
   {
     slug: "ai-agents", name: "AI agents", nav: "AI agents",
-    title: "AI agents for repeat work in Dutch companies | Zoyare",
-    description: "Zoyare builds and runs AI agents that handle orders, leads, documents and reports for Dutch companies of 50 to 500 people. People approve anything about money.",
-    h1: "AI agents for the repeat work in Dutch companies",
+    title: "AI agents for repeat work in your company | Zoyare",
+    description: "Zoyare builds and runs AI agents that handle orders, leads, documents and reports for companies of any size. People approve anything about money.",
+    h1: "AI agents for the repeat work in your company",
     lead: "Zoyare builds agents that read the request, look up the record and update your systems. Anything about money waits for a person.",
     diagram: lanes("A new order goes to an agent, which reserves stock, prints the label and sends the invoice in parallel.", ["Order", "ui:package"], ["Agent", "ui:bot"], [["Stock", "ui:database", "Reserved"], ["Label", "ui:truck", "Printed"], ["Invoice", "ui:receipt", "Sent"]]),
     facts: [["Starts as","A pilot on one workflow"],["Live in","2 to 6 weeks"],["Run by","Zoyare or your team"]],
@@ -72,8 +72,8 @@ const services = [
   },
   {
     slug: "ai-customer-support", name: "AI customer support", nav: "Customer support",
-    title: "AI customer support agent for Dutch companies | Zoyare",
-    description: "A customer support agent that answers from your own order, invoice and product data and hands hard cases to a person. Built and run by Zoyare, a Dutch studio.",
+    title: "AI customer support agent on your own data | Zoyare",
+    description: "A customer support agent that answers from your own order, invoice and product data and hands hard cases to a person. Built and run by Zoyare.",
     h1: "A customer support agent that answers from your own data",
     lead: "The agent reads the question, looks up the order or invoice and writes the reply. Hard cases go to your team with a summary.",
     diagram: lanes("A customer question goes to an agent, which looks up the order, sends an answer or hands the case to a person.", ["Question", "ui:message-square"], ["Agent", "ui:bot"], [["Order", "ui:package", "Found"], ["Answer", "ui:mail-check", "Sent"], ["Person", "ui:user", "Asked"]]),
@@ -114,7 +114,7 @@ const services = [
   },
   {
     slug: "creative-production", name: "Ad and video production", nav: "Ads and video",
-    title: "Ad and video production with AI for Dutch brands | Zoyare",
+    title: "Ad and video production with AI for your brand | Zoyare",
     description: "One brief becomes on-brand static ads, video cut-downs and captions, each checked by a person before it goes out. A production workflow built and run by Zoyare.",
     h1: "Ad and video production from one brief",
     lead: "Zoyare builds the workflow that turns a brief and your brand guide into static ads, video cuts and captions. A person approves every piece.",
@@ -154,7 +154,7 @@ const services = [
   {
     slug: "growth-reporting", name: "Growth reporting", nav: "Growth reports",
     title: "Growth reports and dashboards from your own data | Zoyare",
-    description: "Orders, payments, ad spend and support data in one place, with one weekly report and a dashboard your team reads. Built by Zoyare for Dutch companies.",
+    description: "Orders, payments, ad spend and support data in one place, with one weekly report and a dashboard your team reads. Built and run by Zoyare.",
     h1: "Growth reports and dashboards from your own data",
     lead: "Zoyare connects your shop, payments, ad accounts and support tool, and sends one report your team reads. The figures are yours, in your own database.",
     diagram: hub("One report reads orders, payments, ad spend, support, customers and stock.", ["Report", "ui:chart-column"], [["Orders", "ui:package"], ["Payments", "ui:credit-card"], ["Ad spend", "ui:banknote"], ["Support", "ui:message-square"], ["Customers", "ui:users"], ["Stock", "ui:database"]]),
@@ -192,10 +192,10 @@ const services = [
   },
   {
     slug: "process-automation", name: "Business process automation", nav: "Process automation",
-    title: "Business process automation for Dutch companies | Zoyare",
-    description: "Business process automation for companies in the Netherlands and Benelux: invoicing, reports, data processing and approval flows, built around the process you already run.",
-    h1: "Process automation for Dutch business workflows",
-    lead: "Zoyare automates the manual work your team repeats every week: invoicing, reports, data entry between systems. Built around the tools you already use.",
+    title: "Business process automation for companies | Zoyare",
+    description: "Business process automation for companies: invoicing, reports, data processing and approval flows, built around the process you already run.",
+    h1: "Process automation for the work your team repeats",
+    lead: "Zoyare automates weekly manual work: invoicing, reports, data entry between systems. Built around the tools you already use.",
     diagram: lanes("A timesheet file goes into the tool, which checks it, makes the invoice as a PDF and sends it.", ["Timesheet", "ui:file-text"], ["Tool", "ui:cpu"], [["Check", "ui:list-checks", "Passed"], ["Invoice", "ui:receipt", "Made"], ["Mail", "ui:mail-check", "Sent"]]),
     facts: [["From","€5k"],["One workflow","2 to 6 weeks"],["Settings","In your own hands"]],
     scope: {
@@ -236,9 +236,9 @@ const services = [
   },
   {
     slug: "custom-software", name: "Custom software development", nav: "Custom software",
-    title: "Custom software development in the Netherlands | Zoyare",
-    description: "Custom software for Dutch companies: internal tools, portals, dashboards and back-ends, from requirement to deployment, on a fixed quote. You own the code.",
-    h1: "Custom software for Dutch companies that outgrew their tools",
+    title: "Custom software development for companies | Zoyare",
+    description: "Custom software for companies: internal tools, portals, dashboards and back-ends, from requirement to deployment, on a fixed quote. You own the code.",
+    h1: "Custom software for companies that outgrew their tools",
     lead: "Zoyare builds internal tools, portals and back-end systems that fit your process. From requirement to deployment, with the engineer on the call.",
     diagram: hub("One system serves a portal, a database, an API, reports, users and payments.", ["System", "ui:server"], [["Portal", "ui:monitor"], ["Database", "ui:database"], ["API", "ui:globe"], ["Reports", "ui:chart-column"], ["Users", "ui:users"], ["Payments", "ui:credit-card"]]),
     facts: [["From","€5k"],["Small tool","2 to 6 weeks"],["Code","Yours at handover"]],
@@ -279,9 +279,9 @@ const services = [
   },
   {
     slug: "api-integrations", name: "API integrations", nav: "API integrations",
-    title: "System integrations and API connections for Dutch companies | Zoyare",
-    description: "API integrations for Dutch companies: REST APIs, platform connectors and data pipelines that connect systems which do not talk to each other. Simple connections from 2.5K euro.",
-    h1: "System integrations for Dutch companies whose tools do not talk",
+    title: "System integrations and API connections for companies | Zoyare",
+    description: "API integrations for companies: REST APIs, platform connectors and data pipelines that connect systems which do not talk to each other. Simple connections from 2.5K euro.",
+    h1: "System integrations for companies whose tools do not talk",
     lead: "Zoyare connects systems that do not talk to each other: REST APIs, platform connectors and data pipelines. The data arrives once, in the right place.",
     diagram: lanes("A new record in the CRM goes through a connector, which updates the books, the warehouse and the carrier.", ["CRM", "ui:users"], ["Connector", "ui:refresh-cw"], [["Books", "ui:receipt", "Updated"], ["Warehouse", "ui:box", "Updated"], ["Carrier", "ui:truck", "Booked"]]),
     facts: [["From","€2.5k"],["Simple connection","1 to 3 weeks"],["Monitoring","Included"]],
@@ -292,7 +292,7 @@ const services = [
         { name: "Documented code", text: "The data flow, the fields and the transformation logic, written down." },
         { name: "Maintainable layers", text: "When an API changes, the fix is small and isolated." },
         { name: "Minimal permissions", text: "OAuth 2.0 or API keys, with encrypted connections." },
-        { name: "Dutch landscape", text: "Exact Online, AFAS, Twinfield, Mollie, PostNL and DHL." },
+        { name: "Common systems", text: "Exact Online, AFAS, Twinfield, Mollie, PostNL and DHL." },
       ],
       alt: "An example sync checklist with three of five steps done.",
       visual: ui.checklist("Example sync", ["Read the new orders", "Map the fields", "Write to the books", "Book the carrier", "Log the result"], 3),
@@ -324,7 +324,7 @@ const services = [
   {
     slug: "mobile-applications", name: "Mobile app development", nav: "Mobile applications",
     title: "Mobile app development for iOS and Android | Zoyare",
-    description: "Mobile apps for iOS and Android built with React Native and Expo, including the back-end and store publication. MVPs from 15K euro, by a Dutch studio.",
+    description: "Mobile apps for iOS and Android built with React Native and Expo, including the back-end and store publication. MVPs from 15K euro.",
     h1: "Mobile apps for iOS and Android from one codebase",
     lead: "Zoyare builds the app and its back-end with React Native and Expo, and handles the App Store and Play Store. The app is delivered when it is live.",
     diagram: lanes("The app talks to one API, which handles accounts, data and push notifications.", ["App", "ui:smartphone"], ["API", "ui:server"], [["Accounts", "ui:users", "Signed in"], ["Data", "ui:database", "Synced"], ["Push", "ui:bell-ring", "Sent"]]),
@@ -394,7 +394,7 @@ const servicesIndex = page({
   description: "All Zoyare services: AI agents, customer support, ad and video production, growth reporting, custom software, integrations, mobile apps and process automation.",
   jsonLd: [ld.crumbs([["Home", "/"], ["Services", "/services"]])],
   sections: [
-    hero({ h1: "AI agents and software services for Dutch companies", lead: "Eight services from one studio. Four take work off your team with AI, four build the systems underneath. Start with one.", second: ["See the portfolio", "/portfolio"], facts: [["Projects from", "€2.5k"], ["Shortest build", "1 week"], ["Contract", "Dutch law"]],
+    hero({ h1: "AI agents and software services for your company", lead: "Eight services from one studio. Four take work off your team with AI, four build the systems underneath. Start with one.", second: ["See the portfolio", "/portfolio"], facts: [["Projects from", "€2.5k"], ["Shortest build", "1 week"], ["Code", "Yours at handover"]],
       diagram: hub("One agent works with mail, orders, documents, reports, customers and payments.", ["Agent", "ui:bot"], [["Mail", "ui:mail-check"], ["Orders", "ui:package"], ["Documents", "ui:file-text"], ["Reports", "ui:chart-column"], ["Customers", "ui:users"], ["Payments", "ui:credit-card"]]) }),
     split({
       id: "ai", h2: 'Four AI services. <span class="muted">Built, and run for you if you want.</span>',
@@ -424,11 +424,11 @@ const servicesIndex = page({
 
 /* ------------------------------------------------------------------ /about */
 const about = page({
-  path: "/about", title: "About Zoyare: a Dutch studio for AI agents and software",
-  description: "Zoyare is a Dutch engineering studio, founded in 2024, that builds and runs AI agents, automations and custom software. One engineer on every project.",
-  jsonLd: [ld.webPage("About Zoyare", "Zoyare is a Dutch engineering studio that builds and runs AI agents, automations and custom software.", "/about"), ld.crumbs([["Home", "/"], ["About", "/about"]])],
+  path: "/about", title: "About Zoyare: a studio for AI agents and software",
+  description: "Zoyare is an engineering studio, founded in 2024, that builds and runs AI agents, automations and custom software. One engineer on every project.",
+  jsonLd: [ld.webPage("About Zoyare", "Zoyare is an engineering studio that builds and runs AI agents, automations and custom software.", "/about"), ld.crumbs([["Home", "/"], ["About", "/about"]])],
   sections: [
-    hero({ h1: "A Dutch engineering studio for AI agents and software", lead: "Zoyare builds and runs agents, automations and back-end systems. One engineer is on every project, from the first call to the handover.", second: ["See the portfolio", "/portfolio"],
+    hero({ h1: "An engineering studio for AI agents and software", lead: "Zoyare builds and runs agents, automations and back-end systems. One engineer is on every project, from the first call to the handover.", second: ["See the portfolio", "/portfolio"],
       facts: [["Founded", "2024"], ["Registered", "KvK 98477706"], ["Responds", "Within 24 hours"]],
       diagram: hub("One studio covers agents, automation, integrations, back-ends, apps and reports.", ["Zoyare", "ui:cpu"], [["Agents", "ui:bot"], ["Automation", "ui:zap"], ["Integrations", "ui:refresh-cw"], ["Back-ends", "ui:server"], ["Apps", "ui:smartphone"], ["Reports", "ui:chart-column"]]) }),
     split({
@@ -457,7 +457,7 @@ const about = page({
     faq({ lead: "What buyers ask about the studio.", items: [
       { q: "Does one Zoyare engineer do all the work?", a: "Yes, by design. For specific parts such as design or a security audit, selected specialists join, and responsibility stays with Zoyare." },
       { q: "What if Zoyare is unavailable?", a: "Every project ships with documented code, tests and deployment scripts in your own repository, so any developer can take over." },
-      { q: "Where does Zoyare work?", a: "Remote first, from the Netherlands. An on-site day in the Randstad or elsewhere in the country is easy to arrange." },
+      { q: "Where does Zoyare work?", a: "Remote, for companies in any country. The studio is based in the Netherlands, where an on-site day is easy to arrange." },
     ] }),
   ],
 });
@@ -492,7 +492,7 @@ const faqGroups = [
 ];
 const faqPage = page({
   path: "/faq", title: "Questions about AI agents, cost and delivery | Zoyare",
-  description: "Answers about AI agents, pricing, timelines, technologies and collaboration with Zoyare, a Dutch studio for agents, automation and custom software.",
+  description: "Answers about AI agents, pricing, timelines, technologies and collaboration with Zoyare, a studio for agents, automation and custom software.",
   jsonLd: [ld.faq(faqGroups.flatMap((g) => g.items)), ld.crumbs([["Home", "/"], ["FAQ", "/faq"]])],
   sections: [
     hero({ h1: "Questions buyers ask Zoyare about agents and software", lead: "Answers on agents, cost, working together and delivery. If yours is missing, the intake call is free.", second: ["Contact Zoyare", "/contact"],
@@ -512,7 +512,7 @@ const nlFaq = [
 const nl = page({
   path: "/software-development-netherlands", title: "Software development company in the Netherlands | Zoyare",
   description: "A Dutch software development studio for AI agents, automation and custom software. KvK-registered, Dutch law, EU hosting under AVG, on-site in the Randstad.",
-  jsonLd: [ld.faq(nlFaq), ld.service("Software development in the Netherlands", "AI agents, automation, integrations and custom software for Dutch companies, under Dutch law and on EU hosting.", "/software-development-netherlands"), ld.crumbs([["Home", "/"], ["Software development in the Netherlands", "/software-development-netherlands"]])],
+  jsonLd: [ld.faq(nlFaq), ld.service("Software development in the Netherlands", "AI agents, automation, integrations and custom software for Dutch companies, under Dutch law and on EU hosting.", "/software-development-netherlands", { "@type": "Country", name: "Netherlands" }), ld.crumbs([["Home", "/"], ["Software development in the Netherlands", "/software-development-netherlands"]])],
   sections: [
     hero({ h1: "A software development company in the Netherlands", lead: "Zoyare builds AI agents, automations and custom software for Dutch companies. KvK-registered, under Dutch law, on EU hosting.", second: ["See all services", "/services"],
       facts: [["Registered", "KvK 98477706"], ["Contract", "Dutch law, in euros"], ["Hosting", "EU, under AVG"]],

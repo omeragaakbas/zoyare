@@ -65,10 +65,6 @@ export function OgLogoMark({ size = 56 }: { size?: number }) {
  * capitals (which these images used to do) renders a different shape from the
  * real logo. Both groups are read out of public/logo-light.svg at build time so
  * there is exactly one source for the geometry.
- *
- * The tagline that sits below the mark in that file is left out on purpose: it
- * is an SVG <text> node in Space Grotesk, and satori has no such font here, so
- * it would fall back to another face right beside the vector letterforms.
  */
 const logoSvg = readFileSync(path.join(process.cwd(), "public", "logo-light.svg"), "utf8");
 
@@ -85,7 +81,7 @@ function logoGroup(marker: string) {
 const ICON = logoGroup("<!-- Orange icon -->");
 const WORD = logoGroup("<!-- ZOYARE wordmark");
 
-/** Icon + wordmark, cropped to the lockup (the tagline sits below y=80). */
+/** Icon + wordmark, cropped to the lockup. */
 export function OgFullLogo({
   height = 56,
   tone = "light",

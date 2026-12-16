@@ -16,7 +16,7 @@ export function GET() {
 
   const body = `# Zoyare
 
-> Zoyare is a software engineering studio (founded 2024, based in the Netherlands, working worldwide) that builds and runs AI agents, automations and custom software (integrations, mobile applications, process automation) for companies of 50 to 500 people. Clients work directly with the engineer — no layers of project managers. Fixed quotes after a free intake call.
+> Zoyare is a software engineering studio (founded 2024, based in the Netherlands, working worldwide) that builds and runs AI agents, automations and custom software (integrations, mobile applications, process automation) for companies of any size. Clients work directly with the engineer — no layers of project managers. Fixed quotes after a free intake call.
 
 Contact: hello@zoyare.com — or book a call at https://cal.eu/zoyare
 Typical response time: within 24 hours.

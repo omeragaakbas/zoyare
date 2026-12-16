@@ -18,7 +18,7 @@ interface LogoProps {
   Transform: translate(117 30) scale(0.503) translate(-510 -395)
   → maps wordmark to x≈117–447, y≈30–95 in the shared viewBox
 
-  ViewBox full: "0 0 455 108"
+  ViewBox full: "0 0 452 80"
   ViewBox mark: "0 0 90 108"
 */
 
@@ -92,7 +92,7 @@ export default function Logo({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 455 108"
+      viewBox="0 0 452 80"
       height={height}
       fill="none"
       className={className}

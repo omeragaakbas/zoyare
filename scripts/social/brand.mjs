@@ -93,11 +93,6 @@ export function LogoSquare({ size = 300 }) {
  * The full lockup — orange icon plus the ZOYARE wordmark — comes out of
  * public/logo-light.svg. Both public logos carry the same geometry and differ
  * only in the wordmark's fill, so one parse serves both tones.
- *
- * The source file also holds the "software built to scale" tagline as an SVG
- * <text> node below the mark. That is deliberately left out: it depends on
- * Space Grotesk being available, which it is not in this renderer, so it would
- * fall back to a different face and look wrong next to the vector letterforms.
  */
 const logoSvg = readFileSync(
   fileURLToPath(new URL("../../public/logo-light.svg", import.meta.url)),

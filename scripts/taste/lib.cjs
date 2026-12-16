@@ -121,7 +121,7 @@ ${h.facts.map(([dt, dd]) => `            <div><dt>${esc(dt)}</dt><dd>${esc(dd)}<
 ` : ""}        </div>
 ${h.index ? `        <nav class="span-5 start-8" aria-label="Topics">
           ${rows(h.index)}
-        </nav>` : `        <div class="hero-visual frame frame--lit span-6 start-7" data-ui-cycles="3" role="img" aria-label="${esc(h.diagram.alt)}">
+        </nav>` : `        <div class="hero-visual frame frame--lit span-6 start-7" role="img" aria-label="${esc(h.diagram.alt)}">
           ${diagram(h.diagram)}
         </div>`}
       </div>
@@ -237,9 +237,11 @@ ${HEAD_CSS}
   @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
   /* questions are as tall as their answers, not a full screen */
   main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
-  .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
+  .nav__logo img { height: 26px; width: auto; display: block; }
+  @media (max-width: 639px) { .nav__logo img { height: 20px; } }
+  @media (max-width: 359px) { .nav__logo img { height: 16px; } }
 ${p.css || ""}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
 ${(p.jsonLd || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
 <body>
@@ -249,7 +251,7 @@ ${(p.jsonLd || []).map((j) => `<script type="application/ld+json">${JSON.stringi
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/"><img src="/logo-light.svg" alt="Zoyare"></a>
+    <a class="nav__logo" href="/"><img src="/logo-light.svg?v=2" alt="Zoyare"></a>
     <nav class="nav__links" aria-label="Main">
 ${NAV.map(([t, h]) => `      <div class="nav__item"><a class="nav__link" href="${h}"${p.path.startsWith(h) ? ' aria-current="page"' : ""}>${t}</a></div>`).join("\n")}
     </nav>
@@ -278,8 +280,8 @@ ${p.sections.join("\n\n")}
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="/"><img src="/logo.svg" alt="Zoyare"></a>
-          <p class="footer__lede">Dutch engineering studio for AI agents, automations and custom software.</p>
+          <a class="nav__logo" href="/"><img src="/logo.svg?v=2" alt="Zoyare"></a>
+          <p class="footer__lede">Engineering studio for AI agents, automations and custom software.</p>
         </div>
         <div class="span-2 footer__col"><h3>AI services</h3><ul><li><a href="/services/ai-agents">AI agents</a></li><li><a href="/services/ai-customer-support">Customer support</a></li><li><a href="/services/creative-production">Ads and video</a></li><li><a href="/services/growth-reporting">Growth reports</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Builds</h3><ul><li><a href="/services/custom-software">Custom software</a></li><li><a href="/services/api-integrations">Integrations</a></li><li><a href="/services/mobile-applications">Mobile apps</a></li><li><a href="/services/process-automation">Automation</a></li></ul></div>
@@ -308,7 +310,7 @@ ${p.sections.join("\n\n")}
 /* ---------------------------------------------------------------- JSON-LD */
 const ld = {
   faq: (items) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) }),
-  service: (name, description, path) => ({ "@context": "https://schema.org", "@type": "Service", name, description, serviceType: name, url: BASE + path, areaServed: { "@type": "Country", name: "Netherlands" }, provider: { "@type": "Organization", "@id": BASE + "/#organization", name: "Zoyare", url: BASE } }),
+  service: (name, description, path, area = "Worldwide") => ({ "@context": "https://schema.org", "@type": "Service", name, description, serviceType: name, url: BASE + path, areaServed: area, provider: { "@type": "Organization", "@id": BASE + "/#organization", name: "Zoyare", url: BASE } }),
   crumbs: (list) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: list.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + path })) }),
   webPage: (name, description, path) => ({ "@context": "https://schema.org", "@type": "WebPage", name, description, url: BASE + path, isPartOf: { "@id": BASE + "/#website" }, about: { "@id": BASE + "/#organization" } }),
 };

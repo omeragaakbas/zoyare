@@ -39,7 +39,7 @@ export default function Nav() {
           className="text-primary hover:text-accent transition-colors duration-200"
           aria-label="Zoyare home"
         >
-          <Logo variant="full" height={20} animate />
+          <Logo variant="full" height={26} animate />
         </Link>
 
         <div className="hidden md:flex flex-1 items-center justify-end gap-8">

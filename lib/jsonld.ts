@@ -28,7 +28,7 @@ export function service(opts: {
     description: opts.description,
     serviceType: opts.serviceType ?? opts.name,
     url: `${BASE_URL}${opts.path}`,
-    areaServed: { "@type": "Country", name: "Netherlands" },
+    areaServed: "Worldwide",
     provider: {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,

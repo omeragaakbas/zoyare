@@ -56,10 +56,10 @@ export default function Footer({ year }: Props) {
       <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10">
         <div className="col-span-2 md:col-span-4 flex flex-col gap-4">
           <Link href="/" aria-label="Zoyare home" className="text-background w-fit">
-            <Logo variant="full" height={20} />
+            <Logo variant="full" height={26} />
           </Link>
           <p className="text-xl md:text-2xl font-medium tracking-[-0.03em] leading-tight max-w-[22ch]">
-            Dutch engineering studio for AI agents, automations and custom software.
+            Engineering studio for AI agents, automations and custom software.
           </p>
         </div>
 

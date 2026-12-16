@@ -43,9 +43,11 @@
   @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
   /* questions are as tall as their answers, not a full screen */
   main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
-  .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
+  .nav__logo img { height: 26px; width: auto; display: block; }
+  @media (max-width: 639px) { .nav__logo img { height: 20px; } }
+  @media (max-width: 359px) { .nav__logo img { height: 16px; } }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Zoyare a registered Dutch company?","acceptedAnswer":{"@type":"Answer","text":"Yes, under KvK number 98477706. Contracts run under Dutch law and invoices are in euros with Dutch BTW. Reverse-charge VAT applies for EU clients outside the Netherlands."}},{"@type":"Question","name":"Where is our data stored, and is that AVG-compliant?","acceptedAnswer":{"@type":"Answer","text":"On EU infrastructure by default, typically the Amsterdam or Frankfurt regions. You get a processing agreement before any personal data is touched."}},{"@type":"Question","name":"Do you work on-site or fully remote?","acceptedAnswer":{"@type":"Answer","text":"Mostly remote. For discovery sessions, workshops and go-live moments an on-site day in Amsterdam, Rotterdam, Utrecht or The Hague is easy to arrange."}},{"@type":"Question","name":"Can you work with our team in Dutch?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sessions and daily contact happen in Dutch or English. Code and documentation are written in English so any developer can pick them up."}},{"@type":"Question","name":"Why a one-person studio and not an agency?","acceptedAnswer":{"@type":"Answer","text":"Rate and directness: you talk to the engineer. The trade-off is capacity. Work that needs five people in parallel fits an agency better, and you hear that in the intake."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Software development in the Netherlands","description":"AI agents, automation, integrations and custom software for Dutch companies, under Dutch law and on EU hosting.","serviceType":"Software development in the Netherlands","url":"https://zoyare.com/software-development-netherlands","areaServed":{"@type":"Country","name":"Netherlands"},"provider":{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zoyare.com/"},{"@type":"ListItem","position":2,"name":"Software development in the Netherlands","item":"https://zoyare.com/software-development-netherlands"}]}</script>
@@ -57,7 +59,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/"><img src="/logo-light.svg" alt="Zoyare"></a>
+    <a class="nav__logo" href="/"><img src="/logo-light.svg?v=2" alt="Zoyare"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="/services">Services</a></div>
       <div class="nav__item"><a class="nav__link" href="/portfolio">Portfolio</a></div>
@@ -91,7 +93,7 @@
             <div><dt>Hosting</dt><dd>EU, under AVG</dd></div>
           </dl>
         </div>
-        <div class="hero-visual frame frame--lit span-6 start-7" data-ui-cycles="3" role="img" aria-label="An order goes through a connector, which updates the books, the payment and the carrier.">
+        <div class="hero-visual frame frame--lit span-6 start-7" role="img" aria-label="An order goes through a connector, which updates the books, the payment and the carrier.">
           <div class="dg" data-diagram><script type="application/json">{"layout":"lanes","alt":"An order goes through a connector, which updates the books, the payment and the carrier.","input":{"label":"Order","icon":"ui:package"},"core":{"label":"Connector","icon":"ui:refresh-cw"},"lanes":[{"label":"Books","icon":"ui:receipt","done":true,"sub":"Updated"},{"label":"Payment","icon":"ui:credit-card","done":true,"sub":"Matched"},{"label":"Carrier","icon":"ui:truck","done":true,"sub":"Booked"}]}</script></div>
         </div>
       </div>
@@ -222,8 +224,8 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="/"><img src="/logo.svg" alt="Zoyare"></a>
-          <p class="footer__lede">Dutch engineering studio for AI agents, automations and custom software.</p>
+          <a class="nav__logo" href="/"><img src="/logo.svg?v=2" alt="Zoyare"></a>
+          <p class="footer__lede">Engineering studio for AI agents, automations and custom software.</p>
         </div>
         <div class="span-2 footer__col"><h3>AI services</h3><ul><li><a href="/services/ai-agents">AI agents</a></li><li><a href="/services/ai-customer-support">Customer support</a></li><li><a href="/services/creative-production">Ads and video</a></li><li><a href="/services/growth-reporting">Growth reports</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Builds</h3><ul><li><a href="/services/custom-software">Custom software</a></li><li><a href="/services/api-integrations">Integrations</a></li><li><a href="/services/mobile-applications">Mobile apps</a></li><li><a href="/services/process-automation">Automation</a></li></ul></div>

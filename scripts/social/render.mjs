@@ -277,7 +277,7 @@ async function renderPost(post, { square }) {
 
 /**
  * The brand line. This is the slogan, not a piece of campaign copy — it stays
- * "software built to scale" and matches the tagline set into public/logo-light.svg.
+ * "software built to scale". The logo on the website no longer carries it.
  */
 const SLOGAN = "software built to scale";
 

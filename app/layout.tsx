@@ -31,23 +31,20 @@ const CURRENT_YEAR = new Date().getFullYear();
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Zoyare — AI agents and custom software in the Netherlands",
+    default: "Zoyare — AI agents and custom software for companies",
     template: "%s — Zoyare",
   },
   description:
-    "Dutch engineering studio that builds and runs AI agents, automations and custom software for businesses in the Netherlands and Benelux. Fixed quote after a free intake call.",
+    "Engineering studio that builds and runs AI agents, automations and custom software for companies of any size. Fixed quote after a free intake call.",
   keywords: [
-    "ai agents netherlands",
+    "ai agents for business",
     "ai automation for business",
-    "custom software development netherlands",
-    "software development company netherlands",
-    "software ontwikkeling op maat",
-    "api integration netherlands",
-    "maatwerk software",
+    "custom software development",
+    "api integration",
     "software engineering studio",
-    "mobile app development netherlands",
+    "mobile app development",
     "process automation",
-    "mendix developer netherlands",
+    "mendix developer",
   ],
   authors: [{ name: "Zoyare", url: BASE_URL }],
   creator: "Zoyare",
@@ -73,15 +70,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "Zoyare",
-    title: "Zoyare — AI agents and custom software in the Netherlands",
+    title: "Zoyare — AI agents and custom software for companies",
     description:
-      "Dutch engineering studio for AI agents, automations and custom software, for businesses in the Netherlands and Benelux.",
+      "Engineering studio for AI agents, automations and custom software, for companies of any size.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zoyare — AI agents and custom software in the Netherlands",
+    title: "Zoyare — AI agents and custom software for companies",
     description:
-      "Dutch engineering studio for AI agents, automations and custom software, for businesses in the Netherlands and Benelux.",
+      "Engineering studio for AI agents, automations and custom software, for companies of any size.",
     creator: "@zoyare",
   },
   alternates: {
@@ -106,7 +103,7 @@ const jsonLd = {
       },
       email: "hello@zoyare.com",
       description:
-        "Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.",
+        "Engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working worldwide.",
       foundingDate: "2024",
       // Chamber of Commerce registration — a verifiable entity signal for a studio that
       // deliberately stays anonymous at the person level.
@@ -139,21 +136,7 @@ const jsonLd = {
         "Mobile App Development",
         "Business Process Automation",
       ],
-      // Home market first: the Netherlands and Benelux are where Zoyare can realistically
-      // rank and where a client can meet in person. The markets after that are where the
-      // studio wants to grow — this is the right place for that ambition, unlike the
-      // Google Business Profile, whose service areas are ranked on physical proximity and
-      // are therefore kept to the Netherlands.
-      areaServed: [
-        { "@type": "Country", name: "Netherlands" },
-        { "@type": "Country", name: "Belgium" },
-        { "@type": "Country", name: "Luxembourg" },
-        { "@type": "Country", name: "Germany" },
-        { "@type": "Country", name: "United Kingdom" },
-        { "@type": "Country", name: "United States" },
-        { "@type": "Country", name: "United Arab Emirates" },
-        { "@type": "Country", name: "Qatar" },
-      ],
+      areaServed: "Worldwide",
     },
     {
       "@type": "WebSite",
@@ -169,7 +152,7 @@ const jsonLd = {
       name: "Zoyare",
       url: BASE_URL,
       description:
-        "AI agents, automations, custom software, integrations and mobile applications for businesses in the Netherlands and Benelux.",
+        "AI agents, automations, custom software, integrations and mobile applications for companies of any size.",
       email: "hello@zoyare.com",
       priceRange: "€€€",
       currenciesAccepted: "EUR",
@@ -177,11 +160,7 @@ const jsonLd = {
         "@type": "PostalAddress",
         addressCountry: "NL",
       },
-      areaServed: [
-        { "@type": "Country", name: "Netherlands" },
-        { "@type": "Country", name: "Belgium" },
-        { "@type": "AdministrativeArea", name: "Benelux" },
-      ],
+      areaServed: "Worldwide",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Software Engineering Services",
