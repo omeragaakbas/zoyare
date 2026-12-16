@@ -39,23 +39,20 @@
 <style>
   /* page CSS: inside visuals only */
   main .section .panel { --p-h: 440px; }
-  main .section:has([data-moment]) .panel { --p-h: 320px; }
   main .section.ground-inverse .panel { --p-h: 540px; max-width: 100%; overflow: hidden; }
-  main .section .section-head .panel, main .section .span-5 > .panel { --p-h: 300px; margin-top: var(--s-6); }
-  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } main .section .span-5 > .panel { --p-h: 220px; } }
-  @media (min-width: 640px) { .faq > .phone-only { display: none; } }
-  @media (max-width: 639px) { main .section .span-5 > .panel { --p-h: 290px; } }
+  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
+  /* questions are as tall as their answers, not a full screen */
+  main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
   .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Zoyare a registered Dutch company?","acceptedAnswer":{"@type":"Answer","text":"Yes, under KvK number 98477706. Contracts run under Dutch law and invoices are in euros with Dutch BTW. Reverse-charge VAT applies for EU clients outside the Netherlands."}},{"@type":"Question","name":"Where is our data stored, and is that AVG-compliant?","acceptedAnswer":{"@type":"Answer","text":"On EU infrastructure by default, typically the Amsterdam or Frankfurt regions. You get a processing agreement before any personal data is touched."}},{"@type":"Question","name":"Do you work on-site or fully remote?","acceptedAnswer":{"@type":"Answer","text":"Mostly remote. For discovery sessions, workshops and go-live moments an on-site day in Amsterdam, Rotterdam, Utrecht or The Hague is easy to arrange."}},{"@type":"Question","name":"Can you work with our team in Dutch?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sessions and daily contact happen in Dutch or English. Code and documentation are written in English so any developer can pick them up."}},{"@type":"Question","name":"Why a one-person studio and not an agency?","acceptedAnswer":{"@type":"Answer","text":"Rate and directness: you talk to the engineer. The trade-off is capacity. Work that needs five people in parallel fits an agency better, and you hear that in the intake."}},{"@type":"Question","name":"What if you become unavailable mid-project?","acceptedAnswer":{"@type":"Answer","text":"Code, tests, deployment scripts and a handover file sit in your own repository from day one. Any Dutch developer or agency can take over."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Zoyare a registered Dutch company?","acceptedAnswer":{"@type":"Answer","text":"Yes, under KvK number 98477706. Contracts run under Dutch law and invoices are in euros with Dutch BTW. Reverse-charge VAT applies for EU clients outside the Netherlands."}},{"@type":"Question","name":"Where is our data stored, and is that AVG-compliant?","acceptedAnswer":{"@type":"Answer","text":"On EU infrastructure by default, typically the Amsterdam or Frankfurt regions. You get a processing agreement before any personal data is touched."}},{"@type":"Question","name":"Do you work on-site or fully remote?","acceptedAnswer":{"@type":"Answer","text":"Mostly remote. For discovery sessions, workshops and go-live moments an on-site day in Amsterdam, Rotterdam, Utrecht or The Hague is easy to arrange."}},{"@type":"Question","name":"Can you work with our team in Dutch?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sessions and daily contact happen in Dutch or English. Code and documentation are written in English so any developer can pick them up."}},{"@type":"Question","name":"Why a one-person studio and not an agency?","acceptedAnswer":{"@type":"Answer","text":"Rate and directness: you talk to the engineer. The trade-off is capacity. Work that needs five people in parallel fits an agency better, and you hear that in the intake."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Software development in the Netherlands","description":"AI agents, automation, integrations and custom software for Dutch companies, under Dutch law and on EU hosting.","serviceType":"Software development in the Netherlands","url":"https://zoyare.com/software-development-netherlands","areaServed":{"@type":"Country","name":"Netherlands"},"provider":{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zoyare.com/"},{"@type":"ListItem","position":2,"name":"Software development in the Netherlands","item":"https://zoyare.com/software-development-netherlands"}]}</script>
 </head>
 <body>
 <!-- type: software. Built by scripts/taste/build.cjs with the homepage's deal:
-     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit,
-     moment counter-rolls. Edit the data in scripts/taste, not this file. -->
+     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit. Edit the data in scripts/taste, not this file. -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -132,11 +129,6 @@
 </div></div>
         </div>
       </div>
-      <div class="grid" data-moment="counter-rolls" style="margin-top: var(--s-7)">
-        <div class="span-3"><p class="t-stat">30</p><p class="t-small muted">minutes for the free intake call</p></div>
-        <div class="span-3"><p class="t-stat">48</p><p class="t-small muted">hours until the fixed quote</p></div>
-        <div class="span-3"><p class="t-stat">4</p><p class="t-small muted">Randstad cities for an on-site day</p></div>
-      </div>
     </div>
   </section>
 
@@ -176,19 +168,20 @@
       <div class="grid grid--top">
         <div class="span-5 stack-6">
           <div class="section-head">
-            <h2 id="case-h">Invoicing automation for the Dutch firm ProAspect</h2>
-            <p>An accounting firm processed weekly freelancer timesheets by hand. The tool now runs the whole flow from CSV to sent invoice.</p>
+            <h2 id="case-h">Online booking with iDEAL deposits for Malole Studio</h2>
+            <p>A Dutch beauty studio wanted online bookings without a commission on each one. Zoyare built a booking system for its own domain, with iDEAL deposits, automatic invoices and the VAT total per quarter.</p>
           </div>
           
-          <figure class="quote"><blockquote>What used to take us hours every week is now fully automated. Zero errors, zero manual work. The ROI was immediate.</blockquote><div class="person"><span>Managing Director, ProAspect</span></div></figure>
-          <p><a class="link" href="/portfolio/proaspect">View the ProAspect case</a></p>
+          
+          <p><a class="link" href="/portfolio/malole-studio">View the Malole Studio case</a></p>
         </div>
-        <div class="panel span-6 start-7" role="img" aria-label="Example notifications from an invoice run that finished without manual steps.">
+        <div class="panel span-6 start-7" role="img" aria-label="Example notifications from a booking system: a paid deposit, an invoice and a released slot.">
           <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
 <div class="ui ui-notify" data-ui="notify">
   <ul class="ui-notify__list" data-notify-list>
-    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice run finished<time>now</time></span><span class="ui-note__body">Timesheets read, invoices made and sent</span></span></li>
-    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">PDFs archived<time>6m</time></span><span class="ui-note__body">Stored with the week and the client</span></span></li>
+    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Deposit paid with iDEAL<time>now</time></span><span class="ui-note__body">The booking is confirmed by e-mail</span></span></li>
+    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice sent<time>1m</time></span><span class="ui-note__body">With a calendar file for the client</span></span></li>
+    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Slot released<time>20m</time></span><span class="ui-note__body">The payment was not finished in time</span></span></li>
   </ul>
 </div>
 </div></div>
@@ -197,24 +190,13 @@
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="section section--questions" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 section-head">
           <h2 id="questions-h">Questions</h2>
           <p>What Dutch buyers ask before the intake call.</p>
           <p><a class="link" href="/faq">Read all questions</a></p>
-          <div class="panel" role="img" aria-label="An example checklist to prepare the intake call, one of three steps done."><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
-<div class="ui ui-panel ui-checks" data-ui="checklist">
-  <div class="ui-checks__head"><div class="ui-title">Before the intake call</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>1 of 3</div></div>
-  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.33"></i></div>
-  <ul class="ui-checks__list">
-    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Name the workflow</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">List the systems it touches</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pick who approves</span></li>
-  </ul>
-</div>
-</div></div></div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Is Zoyare a registered Dutch company?</h3><p>Yes, under KvK number 98477706. Contracts run under Dutch law and invoices are in euros with Dutch BTW. Reverse-charge VAT applies for EU clients outside the Netherlands.</p></div>
@@ -222,7 +204,6 @@
           <div class="faq__item"><h3>Do you work on-site or fully remote?</h3><p>Mostly remote. For discovery sessions, workshops and go-live moments an on-site day in Amsterdam, Rotterdam, Utrecht or The Hague is easy to arrange.</p></div>
           <div class="faq__item"><h3>Can you work with our team in Dutch?</h3><p>Yes. Sessions and daily contact happen in Dutch or English. Code and documentation are written in English so any developer can pick them up.</p></div>
           <div class="faq__item"><h3>Why a one-person studio and not an agency?</h3><p>Rate and directness: you talk to the engineer. The trade-off is capacity. Work that needs five people in parallel fits an agency better, and you hear that in the intake.</p></div>
-          <div class="faq__item phone-only"><h3>What if you become unavailable mid-project?</h3><p>Code, tests, deployment scripts and a handover file sit in your own repository from day one. Any Dutch developer or agency can take over.</p></div>
         </div>
       </div>
     </div>

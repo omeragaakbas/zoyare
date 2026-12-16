@@ -1,15 +1,3 @@
-export const about = {
-  name: "Zoyare",
-  role: "Software Engineering Studio",
-  bio: "We build software that works — from enterprise integrations to products that go from zero to production. Zoyare was founded on a simple idea: great software requires both technical depth and a deep understanding of the problem you're solving.",
-  focus: [
-    "Back-end architecture & API design",
-    "Enterprise system integrations",
-    "Full-stack product development",
-    "Business process automation",
-  ],
-};
-
 export type Project = {
   id: string;
   client: string;
@@ -152,33 +140,3 @@ export const projects: Project[] = [
 export const contact = {
   bookingUrl: "https://cal.eu/zoyare",
 };
-
-export const clients = [
-  { name: "Siemens",    detail: "Enterprise IoT integration" },
-  { name: "StrateX",   detail: "Workforce Management back-end" },
-  { name: "StudyBuddy",detail: "Mobile product — matching platform" },
-  { name: "ProAspect", detail: "Invoicing automation" },
-  { name: "Malole Studio", detail: "Booking & iDEAL deposits" },
-  { name: "Refaja Zorgt", detail: "Local discovery for a care practice" },
-];
-
-export const testimonials = [
-  {
-    quote: "Zoyare delivered a production-ready connector that met our enterprise quality standards. The technical depth and understanding of our API was impressive.",
-    name: "Engineering Lead",
-    company: "Siemens",
-    project: "BuildingX Platform Connector",
-  },
-  {
-    quote: "The back-end architecture Zoyare designed scaled exactly as we needed. Clean APIs, solid documentation, and seamless collaboration with our front-end team.",
-    name: "Product Owner",
-    company: "StrateX",
-    project: "Workforce Management System",
-  },
-  {
-    quote: "What used to take us hours every week is now fully automated. Zero errors, zero manual work. The ROI was immediate.",
-    name: "Managing Director",
-    company: "ProAspect",
-    project: "Invoicing Automation",
-  },
-];

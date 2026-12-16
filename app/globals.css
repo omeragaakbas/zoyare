@@ -79,7 +79,6 @@ main li.border,
 .fixed.shadow-2xl,
 .fixed.shadow-lg { border-radius: 8px; }
 main .grid.gap-px { border-radius: 12px; overflow: hidden; }
-.zoyare-blob-1, .zoyare-blob-2 { display: none; }
 
 /* Blog article typography */
 .prose-zoyare h2 {
@@ -134,96 +133,13 @@ main .grid.gap-px { border-radius: 12px; overflow: hidden; }
 .input-line::placeholder { color: #8A8680; }
 .input-line:focus         { border-bottom-color: #F15F0E; }
 
-/* Hide native cursor only when the custom cursor is actually mounted.
-   Cursor.tsx sets data-cursor="on" after verifying fine pointer + no reduced-motion. */
-@media (hover: hover) and (pointer: fine) {
-  body[data-cursor="on"],
-  body[data-cursor="on"] a,
-  body[data-cursor="on"] button {
-    cursor: none;
-  }
-}
-
 /* KEEP THE PAGE IDLE. Any CSS animation that runs forever keeps the browser
    producing a frame 60 times a second — measured: an untouched homepage drew
    361 frames in 6 s, and drops to ~1 with no endless animations. That load sits
    in the GPU process, which most browsers share between all tabs, so a tab
    that never rests makes the whole browser feel sluggish (and drains the
    battery). Ambient motion must therefore be finite, hover-triggered or
-   removed. Infinite animations that remain on purpose: the marquee (only while
-   it is on screen) and the hero caret (a 1 Hz step). */
-
-/* Ambient background blobs — static. They used to drift for 55–65 s per loop,
-   which is imperceptible but kept the compositor running forever. */
-.zoyare-blob-1,
-.zoyare-blob-2 {
-  transform: translateZ(0);
-}
-
-/* Phones and tablets: the background stays as a static, flat tint. A
-   permanently animating, blurred, blend-moded full-screen layer forces the GPU
-   to recomposite every frame — the main source of scroll jank on mobile. */
-@media (max-width: 767px), (hover: none) {
-  .zoyare-blob-1,
-  .zoyare-blob-2 {
-    animation: none;
-    will-change: auto;
-    filter: none !important;
-  }
-  .zoyare-grain {
-    display: none;
-  }
-}
-
-/* Micro-animations — pure CSS so they cost zero main-thread work.
-   All of these are neutralized globally by the prefers-reduced-motion block. */
-@keyframes zoyare-caret {
-  50% { opacity: 0; }
-}
-.hero-caret {
-  animation: zoyare-caret 1.1s steps(1) infinite;
-}
-
-@keyframes zoyare-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(3px); }
-}
-/* The scroll cue nudges five times, then rests */
-.scroll-bob {
-  display: inline-block;
-  animation: zoyare-bob 2.2s ease-in-out 5;
-}
-
-/* Status dot: pulses a few times, then rests (Tailwind's animate-pulse never stops) */
-@keyframes zoyare-pulse-dot {
-  50% { opacity: 0.5; }
-}
-.pulse-dot {
-  animation: zoyare-pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) 4;
-}
-
-@keyframes zoyare-marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: zoyare-marquee var(--marquee-duration, 35s) linear infinite;
-  will-change: transform;
-}
-.marquee-track[data-reverse="true"] {
-  animation-direction: reverse;
-}
-.group:hover > .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes zoyare-fade-up {
-  from { opacity: 0; transform: translateY(24px) scale(0.94); }
-  to   { opacity: 1; transform: translateY(0)    scale(1); }
-}
-.float-entrance {
-  animation: zoyare-fade-up 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
-}
+   removed. */
 
 /* Schematic flow lines — animated dashes over a static base line */
 @keyframes schematic-dash {
@@ -267,33 +183,6 @@ svg:hover .schematic-flow {
 }
 .page-enter {
   animation: zoyare-page-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-/* Hero: generic rise-in. Tune per element with --rise / --dur / --delay. */
-@keyframes zoyare-rise {
-  from { opacity: 0; transform: translate3d(0, var(--rise, 16px), 0); }
-}
-.rise {
-  animation: zoyare-rise var(--dur, 0.6s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
-}
-
-/* Hero headline: letters slide up and fade in, staggered. No blur — animating
-   `filter` cannot run on the compositor and repaints every frame. */
-@keyframes zoyare-split-in {
-  from { opacity: 0; transform: translate3d(0, 32px, 0); }
-}
-.split-char {
-  display: inline-block;
-  animation: zoyare-split-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
-}
-
-/* Hairline that draws itself (scaleX instead of animating width) */
-@keyframes zoyare-grow-x {
-  from { transform: scaleX(0); }
-}
-.grow-x {
-  transform-origin: left center;
-  animation: zoyare-grow-x 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
 }
 
 /* Header logo icon fades in */
@@ -351,15 +240,6 @@ svg:hover .schematic-flow {
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
-}
-
-/* Marquee edge fade. A mask on an element whose child animates forces an
-   offscreen render surface to be redrawn every frame, so it is desktop-only. */
-@media (min-width: 768px) and (hover: hover) {
-  .marquee-fade {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-  }
 }
 
 /* Respect user motion preferences */

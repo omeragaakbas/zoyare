@@ -39,23 +39,20 @@
 <style>
   /* page CSS: inside visuals only */
   main .section .panel { --p-h: 440px; }
-  main .section:has([data-moment]) .panel { --p-h: 320px; }
   main .section.ground-inverse .panel { --p-h: 540px; max-width: 100%; overflow: hidden; }
-  main .section .section-head .panel, main .section .span-5 > .panel { --p-h: 300px; margin-top: var(--s-6); }
-  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } main .section .span-5 > .panel { --p-h: 220px; } }
-  @media (min-width: 640px) { .faq > .phone-only { display: none; } }
-  @media (max-width: 639px) { main .section .span-5 > .panel { --p-h: 290px; } }
+  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
+  /* questions are as tall as their answers, not a full screen */
+  main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
   .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we need a data team for this?","acceptedAnswer":{"@type":"Answer","text":"No. Zoyare builds and runs the pipeline, and the report arrives as a message your team can read."}},{"@type":"Question","name":"Can we keep our current dashboard tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. The data lands in a database any dashboard tool can read."}},{"@type":"Question","name":"Can agents connect to the tools we use?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the tool has an API or an export. The quote lists every connection, so you know what is in scope."}},{"@type":"Question","name":"Who owns the code and the workflows?","acceptedAnswer":{"@type":"Answer","text":"You do. At handover you get the code, the documentation and the runbooks, and any developer can continue with them."}},{"@type":"Question","name":"How fast can the first agent go live?","acceptedAnswer":{"@type":"Answer","text":"A small automation is live in 2 to 6 weeks after the quote is signed. The timeline is fixed in the quote."}},{"@type":"Question","name":"Where is our data stored?","acceptedAnswer":{"@type":"Answer","text":"On EU hosting, under a Dutch contract. Access is agreed per source before anything is connected."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we need a data team for this?","acceptedAnswer":{"@type":"Answer","text":"No. Zoyare builds and runs the pipeline, and the report arrives as a message your team can read."}},{"@type":"Question","name":"Can we keep our current dashboard tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. The data lands in a database any dashboard tool can read."}},{"@type":"Question","name":"How do we know the figures are right?","acceptedAnswer":{"@type":"Answer","text":"For the first month the report is compared with your own books."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Growth reporting","description":"Orders, payments, ad spend and support data in one place, with one weekly report and a dashboard your team reads. Built by Zoyare for Dutch companies.","serviceType":"Growth reporting","url":"https://zoyare.com/services/growth-reporting","areaServed":{"@type":"Country","name":"Netherlands"},"provider":{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zoyare.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://zoyare.com/services"},{"@type":"ListItem","position":3,"name":"Growth reports","item":"https://zoyare.com/services/growth-reporting"}]}</script>
 </head>
 <body>
 <!-- type: software. Built by scripts/taste/build.cjs with the homepage's deal:
-     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit,
-     moment counter-rolls. Edit the data in scripts/taste, not this file. -->
+     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit. Edit the data in scripts/taste, not this file. -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -89,9 +86,9 @@
             <a class="btn btn--secondary" href="/services">See all services</a>
           </div>
           <dl class="hero-facts">
-            <div><dt>Intake call</dt><dd>30 minutes, free</dd></div>
-            <div><dt>Quote</dt><dd>Fixed, in 48 hours</dd></div>
-            <div><dt>Code</dt><dd>Yours at handover</dd></div>
+            <div><dt>Starts with</dt><dd>Two sources</dd></div>
+            <div><dt>Report</dt><dd>Every Monday</dd></div>
+            <div><dt>Hosting</dt><dd>In the EU</dd></div>
           </dl>
         </div>
         <div class="hero-visual frame frame--lit span-6 start-7" data-ui-cycles="3" role="img" aria-label="One report reads orders, payments, ad spend, support, customers and stock.">
@@ -117,17 +114,14 @@
           </ul>
           
         </div>
-        <div class="panel span-6 start-7" role="img" aria-label="An example chart of orders over the last fourteen days.">
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:16px">
-<div class="ui ui-panel ui-stat" data-ui="stat" data-from="374" data-to="412" data-suffix="">
-  <div class="ui-stat__head">
-    <div class="ui-stat__top"><span class="ui-stat__label">Orders this week, example</span><span class="ui-stat__range">Last 14 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
-    <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>412</span><span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>38</span><span class="ui-stat__sub">vs. the week before</span></div>
-  </div>
-  <div class="ui-stat__chart">
-    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars"><rect rx="3" x="0.00" y="49.04" width="21.14" height="70.96"/><rect rx="3" x="29.14" y="40.86" width="21.14" height="79.14"/><rect rx="3" x="58.29" y="44.95" width="21.14" height="75.05"/><rect rx="3" x="87.43" y="36.76" width="21.14" height="83.24"/><rect rx="3" x="116.57" y="42.22" width="21.14" height="77.78"/><rect rx="3" x="145.72" y="34.04" width="21.14" height="85.96"/><rect rx="3" x="174.86" y="38.13" width="21.14" height="81.87"/><rect rx="3" x="204.00" y="29.94" width="21.14" height="90.06"/><rect rx="3" x="233.14" y="35.40" width="21.14" height="84.60"/><rect rx="3" x="262.29" y="25.85" width="21.14" height="94.15"/><rect rx="3" x="291.43" y="31.31" width="21.14" height="88.69"/><rect rx="3" x="320.57" y="23.12" width="21.14" height="96.88"/><rect rx="3" x="349.72" y="27.21" width="21.14" height="92.79"/><rect rx="3" x="378.86" y="16.30" width="21.14" height="103.70"/></g></svg>
-    <div class="ui-stat__axis" aria-hidden="true"><span>Two weeks ago</span><span>Last week</span><span>Today</span></div>
-  </div>
+        <div class="panel span-6 start-7" role="img" aria-label="Example alerts: returns above the range, the weekly report sent and a new source connected.">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
+<div class="ui ui-notify" data-ui="notify">
+  <ul class="ui-notify__list" data-notify-list>
+    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Returns left the range you set<time>now</time></span><span class="ui-note__body">Most of them are one product, see the report</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Weekly report sent<time>2h</time></span><span class="ui-note__body">To the management team</span></span></li>
+    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Payments matched with orders<time>3h</time></span><span class="ui-note__body">Two orders are still open</span></span></li>
+  </ul>
 </div>
 </div></div>
         </div>
@@ -169,11 +163,6 @@
 </div></div>
         </div>
       </div>
-      <div class="grid" data-moment="counter-rolls" style="margin-top: var(--s-7)">
-        <div class="span-3"><p class="t-stat">30</p><p class="t-small muted">minutes for the free intake call</p></div>
-        <div class="span-3"><p class="t-stat">48</p><p class="t-small muted">hours until the fixed quote</p></div>
-        <div class="span-3"><p class="t-stat">1</p><p class="t-small muted">set of figures for every team</p></div>
-      </div>
     </div>
   </section>
 
@@ -212,32 +201,18 @@
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="section section--questions" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 section-head">
           <h2 id="questions-h">Questions</h2>
           <p>What buyers ask before the intake call.</p>
           <p><a class="link" href="/faq">Read all questions</a></p>
-          <div class="panel" role="img" aria-label="An example checklist to prepare the intake call, one of three steps done."><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
-<div class="ui ui-panel ui-checks" data-ui="checklist">
-  <div class="ui-checks__head"><div class="ui-title">Before the intake call</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>1 of 3</div></div>
-  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.33"></i></div>
-  <ul class="ui-checks__list">
-    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Name the workflow</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">List the systems it touches</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pick who approves</span></li>
-  </ul>
-</div>
-</div></div></div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Do we need a data team for this?</h3><p>No. Zoyare builds and runs the pipeline, and the report arrives as a message your team can read.</p></div>
           <div class="faq__item"><h3>Can we keep our current dashboard tool?</h3><p>Yes. The data lands in a database any dashboard tool can read.</p></div>
-          <div class="faq__item"><h3>Can agents connect to the tools we use?</h3><p>Yes, when the tool has an API or an export. The quote lists every connection, so you know what is in scope.</p></div>
-          <div class="faq__item"><h3>Who owns the code and the workflows?</h3><p>You do. At handover you get the code, the documentation and the runbooks, and any developer can continue with them.</p></div>
-          <div class="faq__item"><h3>How fast can the first agent go live?</h3><p>A small automation is live in 2 to 6 weeks after the quote is signed. The timeline is fixed in the quote.</p></div>
-          <div class="faq__item phone-only"><h3>Where is our data stored?</h3><p>On EU hosting, under a Dutch contract. Access is agreed per source before anything is connected.</p></div>
+          <div class="faq__item"><h3>How do we know the figures are right?</h3><p>For the first month the report is compared with your own books.</p></div>
         </div>
       </div>
     </div>

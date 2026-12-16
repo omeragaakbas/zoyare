@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import { Reddit_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
-import ScrollProgress from "@/components/ScrollProgress";
 import CookieConsent from "@/components/CookieConsent";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import ClientShell from "@/components/ClientShell";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
-import { getAllPosts } from "@/lib/blog";
-import { projects } from "@/lib/content";
-import { dict } from "@/lib/dictionary";
 
 const sans = Reddit_Sans({
   subsets: ["latin"],
@@ -204,33 +200,6 @@ const jsonLd = {
   ],
 };
 
-// Lightweight index for the ⌘K command palette — labels and hrefs only.
-const paletteEntries = [
-  { group: "Pages", label: "Home", href: "/" },
-  { group: "Pages", label: "Portfolio", href: "/portfolio" },
-  { group: "Pages", label: "Blog", href: "/blog" },
-  { group: "Pages", label: "About", href: "/about" },
-  { group: "Pages", label: "Contact", href: "/contact" },
-  { group: "Pages", label: "FAQ", href: "/faq" },
-  { group: "Pages", label: "Get an estimate", href: "/estimate" },
-  { group: "Pages", label: "For Dutch businesses", href: "/software-development-netherlands" },
-  ...dict.services.items.map((s) => ({
-    group: "Services",
-    label: s.title,
-    href: s.href,
-  })),
-  ...projects.map((p) => ({
-    group: "Work",
-    label: `${p.client} — ${p.title}`,
-    href: `/portfolio/${p.id}`,
-  })),
-  ...getAllPosts().map((p) => ({
-    group: "Articles",
-    label: p.title,
-    href: `/blog/${p.slug}`,
-  })),
-];
-
 // Progressive enhancement for the scroll reveals (see .reveal / .stagger in
 // globals.css). `js` is added before first paint so reveal targets start hidden
 // only when JavaScript is running; the observer below is a tiny inline script
@@ -270,10 +239,9 @@ export default function RootLayout({
         </a>
         {GA_ID && <AnalyticsLoader gaId={GA_ID} />}
         <MotionProvider>
-          <ScrollProgress />
           <Nav />
           <main id="main" className="relative">{children}</main>
-          <ClientShell palette={paletteEntries} />
+          <ClientShell />
           <Footer year={CURRENT_YEAR} />
           {/* Only ask for consent when there is actually a tracker to consent to */}
           {GA_ID && <CookieConsent />}

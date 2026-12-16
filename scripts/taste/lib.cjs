@@ -105,7 +105,7 @@ const rows = (items, ordered) => {
   }).join("\n")}\n          </${tag}>`;
 };
 
-const hero = (h) => `  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+const hero = (h) => `  <section class="hero hero--split${h.index ? " hero--index" : ""}" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
@@ -115,18 +115,20 @@ const hero = (h) => `  <section class="hero hero--split" data-enter aria-labelle
             <a class="btn btn--primary" href="/estimate">Get a price indication${ARROW}</a>
             <a class="btn btn--secondary" href="${h.second[1]}">${esc(h.second[0])}</a>
           </div>
-          <dl class="hero-facts">
+${h.facts ? `          <dl class="hero-facts">
 ${h.facts.map(([dt, dd]) => `            <div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`).join("\n")}
           </dl>
-        </div>
-        <div class="hero-visual frame frame--lit span-6 start-7" data-ui-cycles="3" role="img" aria-label="${esc(h.diagram.alt)}">
+` : ""}        </div>
+${h.index ? `        <nav class="span-5 start-8" aria-label="Topics">
+          ${rows(h.index)}
+        </nav>` : `        <div class="hero-visual frame frame--lit span-6 start-7" data-ui-cycles="3" role="img" aria-label="${esc(h.diagram.alt)}">
           ${diagram(h.diagram)}
-        </div>
+        </div>`}
       </div>
     </div>
   </section>`;
 
-/* h2 + rows on the left, one panel on the right; optional counter row under it */
+/* h2 + rows on the left, one panel on the right */
 const split = (s) => `  <section class="section${s.inverse ? " ground-inverse" : ""}" id="${s.id}" aria-labelledby="${s.id}-h">
     <div class="wrap">
       <div class="section-head">
@@ -140,15 +142,12 @@ const split = (s) => `  <section class="section${s.inverse ? " ground-inverse" :
         <div class="panel span-6 start-7" role="img" aria-label="${esc(s.alt)}">
           ${s.visual}
         </div>
-      </div>${s.counters ? `
-      <div class="grid" data-moment="counter-rolls" style="margin-top: var(--s-7)">
-${s.counters.map(([n, t]) => `        <div class="span-3"><p class="t-stat">${n}</p><p class="t-small muted">${esc(t)}</p></div>`).join("\n")}
-      </div>` : ""}
+      </div>
     </div>
   </section>`;
 
 /* dark band: words (and a client's quote, when the brief gives one) beside a still diagram */
-const band = (s) => `  <section class="section ground-inverse" id="${s.id}" aria-labelledby="${s.id}-h">
+const band = (s) => `  <section class="section${s.light ? "" : " ground-inverse"}" id="${s.id}" aria-labelledby="${s.id}-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-6">
@@ -167,17 +166,16 @@ const band = (s) => `  <section class="section ground-inverse" id="${s.id}" aria
     </div>
   </section>`;
 
-const faq = (s) => `  <section class="section" id="${s.id || "questions"}" aria-labelledby="${s.id || "questions"}-h">
+const faq = (s) => `  <section class="section section--questions" id="${s.id || "questions"}" aria-labelledby="${s.id || "questions"}-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 section-head">
           <h2 id="${s.id || "questions"}-h">${esc(s.h2 || "Questions")}</h2>
           <p>${esc(s.lead)}</p>
           <p><a class="link" href="${s.link ? s.link[1] : "/faq"}">${esc(s.link ? s.link[0] : "Read all questions")}</a></p>
-          ${s.visual ? `<div class="panel" role="img" aria-label="${esc(s.alt)}">${s.visual}</div>` : ""}
         </div>
         <div class="faq span-6 start-7">
-${s.items.map((i, n) => `          <div class="faq__item${n > 4 ? " phone-only" : ""}"><h3>${esc(i.q)}</h3><p>${esc(i.a)}</p></div>`).join("\n")}
+${s.items.map((i) => `          <div class="faq__item"><h3>${esc(i.q)}</h3><p>${esc(i.a)}</p></div>`).join("\n")}
         </div>
       </div>
     </div>
@@ -235,12 +233,10 @@ ${HEAD_CSS}
 <style>
   /* page CSS: inside visuals only */
   main .section .panel { --p-h: 440px; }
-  main .section:has([data-moment]) .panel { --p-h: 320px; }
   main .section.ground-inverse .panel { --p-h: 540px; max-width: 100%; overflow: hidden; }
-  main .section .section-head .panel, main .section .span-5 > .panel { --p-h: 300px; margin-top: var(--s-6); }
-  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } main .section .span-5 > .panel { --p-h: 220px; } }
-  @media (min-width: 640px) { .faq > .phone-only { display: none; } }
-  @media (max-width: 639px) { main .section .span-5 > .panel { --p-h: 290px; } }
+  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
+  /* questions are as tall as their answers, not a full screen */
+  main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
   .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
 ${p.css || ""}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
@@ -248,8 +244,7 @@ ${(p.jsonLd || []).map((j) => `<script type="application/ld+json">${JSON.stringi
 </head>
 <body>
 <!-- type: software. Built by scripts/taste/build.cjs with the homepage's deal:
-     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit,
-     moment counter-rolls. Edit the data in scripts/taste, not this file. -->
+     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit. Edit the data in scripts/taste, not this file. -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">

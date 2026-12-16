@@ -5,16 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
 import Logo from "@/components/Logo";
-import { dict } from "@/lib/dictionary";
-import { contact } from "@/lib/content";
 import { track } from "@/lib/track";
 
 const links = [
   { href: "/services", label: "Services" },
-  { href: "/portfolio", label: dict.nav.portfolio },
-  { href: "/about", label: dict.nav.about },
-  { href: "/blog", label: dict.nav.blog },
-  { href: "/contact", label: dict.nav.contact },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {

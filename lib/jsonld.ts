@@ -1,12 +1,5 @@
 const BASE_URL = "https://zoyare.com";
 
-export function jsonLdScript(data: object) {
-  return {
-    type: "application/ld+json" as const,
-    html: JSON.stringify(data),
-  };
-}
-
 export type Crumb = { name: string; path: string };
 
 export function breadcrumbList(crumbs: Crumb[]) {
@@ -67,18 +60,6 @@ export function caseStudy(opts: {
       name: "Zoyare",
     },
     clientOf: opts.client,
-  };
-}
-
-export function faqPage(items: { q: string; a: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
   };
 }
 

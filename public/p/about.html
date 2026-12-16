@@ -39,12 +39,10 @@
 <style>
   /* page CSS: inside visuals only */
   main .section .panel { --p-h: 440px; }
-  main .section:has([data-moment]) .panel { --p-h: 320px; }
   main .section.ground-inverse .panel { --p-h: 540px; max-width: 100%; overflow: hidden; }
-  main .section .section-head .panel, main .section .span-5 > .panel { --p-h: 300px; margin-top: var(--s-6); }
-  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } main .section .span-5 > .panel { --p-h: 220px; } }
-  @media (min-width: 640px) { .faq > .phone-only { display: none; } }
-  @media (max-width: 639px) { main .section .span-5 > .panel { --p-h: 290px; } }
+  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
+  /* questions are as tall as their answers, not a full screen */
+  main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
   .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
@@ -53,8 +51,7 @@
 </head>
 <body>
 <!-- type: software. Built by scripts/taste/build.cjs with the homepage's deal:
-     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit,
-     moment counter-rolls. Edit the data in scripts/taste, not this file. -->
+     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit. Edit the data in scripts/taste, not this file. -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -130,11 +127,6 @@
 </div></div>
         </div>
       </div>
-      <div class="grid" data-moment="counter-rolls" style="margin-top: var(--s-7)">
-        <div class="span-3"><p class="t-stat">2024</p><p class="t-small muted">the year Zoyare was founded</p></div>
-        <div class="span-3"><p class="t-stat">8</p><p class="t-small muted">case studies in the portfolio</p></div>
-        <div class="span-3"><p class="t-stat">24</p><p class="t-small muted">hours to a first reply</p></div>
-      </div>
     </div>
   </section>
 
@@ -143,14 +135,14 @@
       <div class="grid grid--top">
         <div class="span-5 stack-6">
           <div class="section-head">
-            <h2 id="clients-h">Six clients Zoyare has built for</h2>
-            <p>Each one is a case study in the portfolio.</p>
+            <h2 id="clients-h">Six projects from the portfolio</h2>
+            <p>Client work, and one product of our own.</p>
           </div>
           <ul class="rows">
             <li><a class="rows__name link" href="/portfolio/siemens">Siemens</a><p>Enterprise IoT integration.</p></li>
             <li><a class="rows__name link" href="/portfolio/stratex">StrateX</a><p>Workforce management back-end.</p></li>
             <li><a class="rows__name link" href="/portfolio/proaspect">ProAspect</a><p>Invoicing automation.</p></li>
-            <li><a class="rows__name link" href="/portfolio/studybuddy">StudyBuddy</a><p>Mobile matching platform.</p></li>
+            <li><a class="rows__name link" href="/portfolio/studybuddy">StudyBuddy</a><p>Our own mobile matching app.</p></li>
             <li><a class="rows__name link" href="/portfolio/malole-studio">Malole Studio</a><p>Booking and iDEAL deposits.</p></li>
             <li><a class="rows__name link" href="/portfolio/refaja-zorgt">Refaja Zorgt</a><p>Local discovery for a care practice.</p></li>
           </ul>
@@ -172,32 +164,18 @@
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="section section--questions" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 section-head">
           <h2 id="questions-h">Questions</h2>
           <p>What buyers ask about the studio.</p>
           <p><a class="link" href="/faq">Read all questions</a></p>
-          <div class="panel" role="img" aria-label="An example checklist to prepare the intake call, one of three steps done."><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
-<div class="ui ui-panel ui-checks" data-ui="checklist">
-  <div class="ui-checks__head"><div class="ui-title">Before the intake call</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>1 of 3</div></div>
-  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.33"></i></div>
-  <ul class="ui-checks__list">
-    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Name the workflow</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">List the systems it touches</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pick who approves</span></li>
-  </ul>
-</div>
-</div></div></div>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Is Zoyare a registered Dutch company?</h3><p>Yes. Zoyare is registered with the Dutch Chamber of Commerce under KvK number 98477706. Contracts run under Dutch law.</p></div>
           <div class="faq__item"><h3>Does one Zoyare engineer do all the work?</h3><p>Yes, by design. For specific parts such as design or a security audit, selected specialists join, and responsibility stays with Zoyare.</p></div>
           <div class="faq__item"><h3>What if Zoyare is unavailable?</h3><p>Every project ships with documented code, tests and deployment scripts in your own repository, so any developer can take over.</p></div>
           <div class="faq__item"><h3>Where does Zoyare work?</h3><p>Remote first, from the Netherlands. An on-site day in the Randstad or elsewhere in the country is easy to arrange.</p></div>
-          <div class="faq__item"><h3>Who runs the agents after launch?</h3><p>Your choice. Zoyare can run and monitor them for you, or hand them to your own team with a runbook.</p></div>
-          <div class="faq__item phone-only"><h3>Where is our data stored?</h3><p>On EU hosting, under a Dutch contract. Access is agreed per source before anything is connected.</p></div>
         </div>
       </div>
     </div>

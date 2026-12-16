@@ -39,12 +39,10 @@
 <style>
   /* page CSS: inside visuals only */
   main .section .panel { --p-h: 440px; }
-  main .section:has([data-moment]) .panel { --p-h: 320px; }
   main .section.ground-inverse .panel { --p-h: 540px; max-width: 100%; overflow: hidden; }
-  main .section .section-head .panel, main .section .span-5 > .panel { --p-h: 300px; margin-top: var(--s-6); }
-  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } main .section .span-5 > .panel { --p-h: 220px; } }
-  @media (min-width: 640px) { .faq > .phone-only { display: none; } }
-  @media (max-width: 639px) { main .section .span-5 > .panel { --p-h: 290px; } }
+  @media (max-width: 1023px) { main .section .panel, main .section.ground-inverse .panel { --p-h: 300px; } }
+  /* questions are as tall as their answers, not a full screen */
+  main > .section--questions, main > .hero--index { height: auto; min-height: 0; }
   .nav__logo img { height: 20px; width: auto; max-width: 132px; display: block; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoyare.com/#organization","name":"Zoyare","url":"https://zoyare.com","logo":{"@type":"ImageObject","url":"https://zoyare.com/apple-icon","width":180,"height":180},"email":"hello@zoyare.com","description":"Dutch engineering studio that builds and runs AI agents, automations and custom software. Based in the Netherlands, working with businesses across the Benelux and worldwide.","foundingDate":"2024","legalName":"Zoyare","identifier":{"@type":"PropertyValue","name":"KvK","value":"98477706"},"address":{"@type":"PostalAddress","addressCountry":"NL"},"knowsLanguage":["nl-NL","en-GB"],"contactPoint":{"@type":"ContactPoint","email":"hello@zoyare.com","url":"https://cal.eu/zoyare","contactType":"customer service","availableLanguage":["English","Dutch"]},"sameAs":["https://www.linkedin.com/company/zoyare/","https://www.instagram.com/zoyarehq/"],"knowsAbout":["AI Agents","Business Process Automation","Custom Software Development","API Integration","Mobile App Development"]},{"@type":"WebSite","@id":"https://zoyare.com/#website","url":"https://zoyare.com","name":"Zoyare","publisher":{"@id":"https://zoyare.com/#organization"},"inLanguage":"en"}]}</script>
@@ -54,8 +52,7 @@
 </head>
 <body>
 <!-- type: software. Built by scripts/taste/build.cjs with the homepage's deal:
-     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit,
-     moment counter-rolls. Edit the data in scripts/taste, not this file. -->
+     hero split, nav nav-centre, close close-type, footer footer-dark, buttons solid, type reddit. Edit the data in scripts/taste, not this file. -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -89,9 +86,9 @@
             <a class="btn btn--secondary" href="/services">See all services</a>
           </div>
           <dl class="hero-facts">
-            <div><dt>Intake call</dt><dd>30 minutes, free</dd></div>
-            <div><dt>Quote</dt><dd>Fixed, in 48 hours</dd></div>
-            <div><dt>Code</dt><dd>Yours at handover</dd></div>
+            <div><dt>From</dt><dd>€5k</dd></div>
+            <div><dt>One workflow</dt><dd>2 to 6 weeks</dd></div>
+            <div><dt>Settings</dt><dd>In your own hands</dd></div>
           </dl>
         </div>
         <div class="hero-visual frame frame--lit span-6 start-7" data-ui-cycles="3" role="img" aria-label="A timesheet file goes into the tool, which checks it, makes the invoice as a PDF and sends it.">
@@ -104,7 +101,7 @@
   <section class="section" id="scope" aria-labelledby="scope-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="scope-h">Six kinds of manual work to automate. <span class="muted">Rule-based and repeated every week.</span></h2>
+        <h2 id="scope-h">Five kinds of manual work to automate. <span class="muted">Rule-based and repeated every week.</span></h2>
       </div>
       <div class="grid grid--top">
         <div class="span-5 stack-6">
@@ -164,11 +161,6 @@
 </div></div>
         </div>
       </div>
-      <div class="grid" data-moment="counter-rolls" style="margin-top: var(--s-7)">
-        <div class="span-3"><p class="t-stat">30</p><p class="t-small muted">minutes for the free intake call</p></div>
-        <div class="span-3"><p class="t-stat">48</p><p class="t-small muted">hours until the fixed quote</p></div>
-        <div class="span-3"><p class="t-stat">2</p><p class="t-small muted">weeks at the least for a single workflow</p></div>
-      </div>
     </div>
   </section>
 
@@ -199,24 +191,13 @@
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="section section--questions" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 section-head">
           <h2 id="questions-h">Questions</h2>
           <p>What buyers ask before the intake call.</p>
           <p><a class="link" href="/faq">Read all questions</a></p>
-          <div class="panel" role="img" aria-label="An example checklist to prepare the intake call, one of three steps done."><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
-<div class="ui ui-panel ui-checks" data-ui="checklist">
-  <div class="ui-checks__head"><div class="ui-title">Before the intake call</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>1 of 3</div></div>
-  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.33"></i></div>
-  <ul class="ui-checks__list">
-    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Name the workflow</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">List the systems it touches</span></li>
-    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pick who approves</span></li>
-  </ul>
-</div>
-</div></div></div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Which processes are worth automating?</h3><p>Repetitive, rule-based work that takes hours every week: invoicing, reports, data entry between systems, documents. If it follows the same steps each time, automation usually pays for itself quickly.</p></div>
